@@ -1,0 +1,2215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Doncella — Nodo App</title>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ── Reset & Variables ──────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --navy:    #363565;
+  --teal:    #3BB1BD;
+  --teal-dk: #2A8F99;
+  --teal-lt: #E2F7F9;
+  --red:     #E95060;
+  --bg:      #EEEFF6;
+  --surface: #FFFFFF;
+  --border:  #E0E1EE;
+  --text:    #363565;
+  --muted:   #7B7A9A;
+  --light:   #A8A8C0;
+  --green:   #4CAF88;
+  --green-lt:#E8F7F1;
+  --orange:  #F5A623;
+  --orange-lt:#FFF4E0;
+  --purple:  #7C6FCD;
+  --purple-lt:#F0EEF9;
+
+  --r-sm: 10px;
+  --r-md: 16px;
+  --r-lg: 24px;
+  --r-xl: 32px;
+
+  --shadow-sm: 0 1px 4px rgba(54,53,101,.08);
+  --shadow-md: 0 4px 20px rgba(54,53,101,.12);
+  --shadow-lg: 0 12px 48px rgba(54,53,101,.18);
+}
+
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Manrope', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* ── Views ──────────────────────────────────────────────────────── */
+.view { display: none; min-height: 100vh; animation: fadeIn .35s ease; }
+.view.active { display: flex; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(12px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   VIEW 1 — LOGIN
+   ════════════════════════════════════════════════════════════════ */
+#view-login {
+  min-height: 100vh;
+  background: var(--navy);
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  position: relative;
+  overflow: hidden;
+}
+#view-login::before,
+#view-login::after {
+  content: '';
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+#view-login::before {
+  width: 60vw; height: 60vw;
+  max-width: 500px; max-height: 500px;
+  background: radial-gradient(circle, rgba(59,177,189,.22) 0%, transparent 70%);
+  top: -15%; right: -15%;
+}
+#view-login::after {
+  width: 40vw; height: 40vw;
+  max-width: 350px; max-height: 350px;
+  background: radial-gradient(circle, rgba(255,255,255,.06) 0%, transparent 70%);
+  bottom: 10%; left: -10%;
+}
+.login-topbar {
+  width: 100%; padding: 20px 24px;
+  display: flex; justify-content: space-between; align-items: center;
+  position: relative; z-index: 2;
+}
+.doncella-logo {
+  font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 22px;
+  color: #fff; letter-spacing: -0.5px;
+  display: flex; align-items: center; gap: 2px;
+  text-decoration: none;
+}
+.logo-colon { color: var(--teal); }
+.login-body {
+  flex: 1; display: flex; align-items: center;
+  justify-content: center;
+  padding: 20px 16px 40px;
+  position: relative; z-index: 2; width: 100%;
+}
+.login-card {
+  background: var(--surface);
+  border-radius: var(--r-xl);
+  padding: 36px 32px 32px;
+  width: 100%; max-width: 420px;
+  box-shadow: var(--shadow-lg);
+}
+.login-greeting {
+  font-family: 'Nunito', sans-serif;
+  font-size: 28px; font-weight: 800;
+  color: var(--navy); margin-bottom: 28px;
+}
+.form-group { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.form-label { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.4px; }
+.form-input {
+  border: 1.5px solid var(--border);
+  border-radius: var(--r-sm);
+  padding: 11px 14px;
+  font-family: 'Manrope', sans-serif; font-size: 14px;
+  color: var(--text); outline: none;
+  transition: border-color .2s; background: #fafafe;
+  width: 100%;
+}
+.form-input::placeholder { color: var(--light); }
+.form-input:focus { border-color: var(--teal); }
+select.form-input { cursor: pointer; }
+textarea.form-input { resize: vertical; min-height: 80px; }
+.input-wrap { position: relative; }
+.input-wrap .form-input { padding-right: 42px; }
+.eye-btn {
+  position: absolute; right: 12px; top: 50%; transform: translateY(-50%);
+  background: none; border: none; cursor: pointer; color: var(--light);
+  display: flex; align-items: center; padding: 4px;
+}
+.forgot-link {
+  display: block; font-size: 12px; color: var(--teal);
+  text-decoration: none; margin-top: -8px; margin-bottom: 8px;
+}
+.forgot-link:hover { text-decoration: underline; }
+.btn-primary {
+  width: 100%; padding: 13px;
+  background: var(--teal); color: #fff; border: none;
+  border-radius: 50px;
+  font-family: 'Nunito', sans-serif; font-size: 15px; font-weight: 700;
+  cursor: pointer; transition: background .2s, transform .15s; margin-bottom: 12px;
+}
+.btn-primary:hover { background: var(--teal-dk); }
+.btn-primary:active { transform: scale(.98); }
+.btn-google {
+  width: 100%; padding: 12px; background: var(--surface); color: var(--text);
+  border: 1.5px solid var(--border); border-radius: 50px;
+  font-family: 'Manrope', sans-serif; font-size: 14px; font-weight: 600;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  gap: 8px; transition: border-color .2s, background .2s;
+}
+.btn-google:hover { background: #f5f5fc; border-color: var(--teal); }
+.signup-line {
+  text-align: center; font-size: 12.5px; color: var(--muted); margin-top: 20px;
+}
+.signup-line a { color: var(--teal); text-decoration: none; font-weight: 600; }
+.signup-line a:hover { text-decoration: underline; }
+.login-mascot {
+  position: absolute; right: 0; bottom: 0; width: 260px;
+  pointer-events: none; opacity: 0; display: none;
+}
+@media (min-width: 900px) {
+  .login-body { justify-content: flex-start; padding-left: max(60px, 8vw); align-items: center; }
+  .login-mascot { display: block; opacity: 1; animation: mascotIn .6s .2s both; }
+  @keyframes mascotIn {
+    from { opacity: 0; transform: translateX(30px) scale(.95); }
+    to   { opacity: 1; transform: translateX(0) scale(1); }
+  }
+}
+
+/* ════════════════════════════════════════════════════════════════
+   VIEW 2 — APP HUB
+   ════════════════════════════════════════════════════════════════ */
+#view-hub { flex-direction: column; background: var(--bg); min-height: 100vh; }
+.hub-nav {
+  background: var(--teal); padding: 0 20px; height: 60px;
+  display: flex; align-items: center; justify-content: space-between;
+  position: sticky; top: 0; z-index: 100;
+  box-shadow: 0 2px 12px rgba(59,177,189,.3);
+}
+.hub-nav .doncella-logo { font-size: 20px; color: #fff; }
+.hub-nav .logo-colon { color: rgba(255,255,255,.7); }
+.nav-right { display: flex; align-items: center; gap: 14px; }
+.grid-icon-btn {
+  background: rgba(255,255,255,.18); border: none; border-radius: 8px;
+  width: 36px; height: 36px; display: grid; place-items: center;
+  cursor: pointer; color: #fff; transition: background .2s;
+}
+.grid-icon-btn:hover { background: rgba(255,255,255,.28); }
+.user-avatar {
+  width: 36px; height: 36px; border-radius: 50%; object-fit: cover;
+  border: 2px solid rgba(255,255,255,.5); cursor: pointer;
+  background: var(--navy); display: flex; align-items: center;
+  justify-content: center; font-family: 'Nunito', sans-serif;
+  font-weight: 800; font-size: 14px; color: #fff; transition: border-color .2s;
+}
+.user-avatar:hover { border-color: #fff; }
+.user-dropdown {
+  position: absolute; top: 64px; right: 16px;
+  background: var(--navy); border-radius: var(--r-md);
+  min-width: 220px; box-shadow: var(--shadow-lg); overflow: hidden;
+  z-index: 200; display: none; animation: dropIn .2s ease;
+}
+.user-dropdown.open { display: block; }
+@keyframes dropIn {
+  from { opacity: 0; transform: translateY(-6px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+.dropdown-header { padding: 16px 18px; border-bottom: 1px solid rgba(255,255,255,.1); }
+.dropdown-name { font-family: 'Nunito', sans-serif; font-weight: 800; font-size: 15px; color: #fff; }
+.dropdown-email { font-size: 12px; color: rgba(255,255,255,.55); margin-top: 2px; }
+.dropdown-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 13px 18px; font-size: 13.5px; color: rgba(255,255,255,.8);
+  cursor: pointer; transition: background .15s;
+}
+.dropdown-item:hover { background: rgba(255,255,255,.08); color: #fff; }
+.dropdown-item svg { opacity: .6; }
+.hub-body {
+  flex: 1; display: flex; flex-direction: column;
+  align-items: center; padding: 40px 20px 60px;
+}
+.hub-greeting {
+  font-family: 'Nunito', sans-serif;
+  font-size: clamp(22px, 5vw, 36px); font-weight: 800;
+  color: var(--navy); margin-bottom: 40px; text-align: center;
+}
+.app-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 16px; width: 100%; max-width: 640px;
+}
+@media (min-width: 768px) {
+  .app-grid { grid-template-columns: repeat(4, 1fr); max-width: 900px; gap: 24px; }
+}
+.app-item {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 10px; cursor: pointer; transition: transform .2s;
+}
+.app-item:hover { transform: translateY(-4px); }
+.app-item:active { transform: scale(.96); }
+.app-icon-wrap {
+  width: 100%; aspect-ratio: 1; max-width: 130px;
+  border-radius: var(--r-lg); display: grid; place-items: center;
+  box-shadow: var(--shadow-md); transition: box-shadow .2s;
+}
+.app-item:hover .app-icon-wrap { box-shadow: var(--shadow-lg); }
+.app-icon-wrap svg { width: 44%; height: 44%; }
+.icon-nodo    { background: var(--navy); }
+.icon-humano  { background: #7B9FBF; }
+.icon-quote   { background: #2C3E50; }
+.icon-sonrisa { background: var(--teal); }
+.app-label { font-size: 13px; font-weight: 600; color: var(--muted); text-align: center; }
+
+/* ════════════════════════════════════════════════════════════════
+   VIEW 3 — NODO APP SHELL
+   ════════════════════════════════════════════════════════════════ */
+#view-nodo { flex-direction: column; background: var(--bg); min-height: 100vh; }
+.nodo-topbar {
+  background: var(--navy); height: 56px;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 16px; position: sticky; top: 0; z-index: 100;
+}
+.nodo-logo-text { font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 18px; color: #fff; }
+.nodo-logo-text span { color: var(--teal); }
+.hamburger-btn {
+  background: none; border: none; cursor: pointer;
+  color: #fff; display: flex; align-items: center; padding: 6px;
+}
+.user-pill { display: flex; align-items: center; gap: 8px; cursor: pointer; }
+.user-pill-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: var(--teal); font-family: 'Nunito', sans-serif;
+  font-weight: 800; font-size: 12px; color: #fff;
+  display: flex; align-items: center; justify-content: center;
+}
+.nodo-shell { display: flex; flex: 1; min-height: calc(100vh - 56px); }
+.nodo-sidebar {
+  width: 240px; background: var(--navy);
+  display: flex; flex-direction: column;
+  position: fixed; top: 56px; left: 0; bottom: 0;
+  z-index: 90; transform: translateX(-100%);
+  transition: transform .3s cubic-bezier(.4,0,.2,1);
+  overflow-y: auto;
+}
+.nodo-sidebar.open { transform: translateX(0); }
+.sidebar-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.45);
+  z-index: 89; display: none; opacity: 0; transition: opacity .3s;
+}
+.sidebar-backdrop.show { display: block; opacity: 1; }
+@media (min-width: 900px) {
+  .nodo-topbar { display: none; }
+  .nodo-sidebar { position: sticky; top: 0; height: 100vh; transform: none !important; flex-shrink: 0; }
+  .nodo-shell { min-height: 100vh; }
+  .sidebar-backdrop { display: none !important; }
+  #view-nodo { flex-direction: row; }
+  .nodo-content-area { padding: 28px; }
+}
+.sidebar-header { padding: 24px 20px 16px; }
+.sidebar-logo {
+  font-family: 'Nunito', sans-serif; font-weight: 900; font-size: 20px;
+  color: #fff; display: flex; align-items: center; gap: 2px;
+}
+.sidebar-logo span { color: var(--teal); }
+.sidebar-section-label {
+  font-size: 10px; font-weight: 700; letter-spacing: 1px;
+  color: rgba(255,255,255,.35); padding: 14px 20px 4px;
+  text-transform: uppercase;
+}
+.sidebar-nav { padding: 0 12px 8px; }
+.nav-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 14px; border-radius: 10px;
+  cursor: pointer; margin-bottom: 2px; transition: background .15s;
+  color: rgba(255,255,255,.55); font-size: 13.5px; font-weight: 500;
+  border: none; background: none; width: 100%; text-align: left;
+}
+.nav-item:hover { background: rgba(255,255,255,.08); color: rgba(255,255,255,.8); }
+.nav-item.active { background: rgba(255,255,255,.14); color: #fff; font-weight: 600; }
+.nav-item svg { flex-shrink: 0; opacity: .7; }
+.nav-item.active svg { opacity: 1; }
+.nav-badge {
+  margin-left: auto; background: var(--red); color: #fff;
+  font-size: 10px; font-weight: 700; padding: 1px 6px; border-radius: 50px;
+}
+.sidebar-footer {
+  margin-top: auto; padding: 16px 20px 24px;
+  border-top: 1px solid rgba(255,255,255,.08);
+}
+.user-info-row { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.user-info-avatar {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: var(--teal); font-family: 'Nunito', sans-serif;
+  font-weight: 800; font-size: 14px; color: #fff;
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.user-info-name { font-family: 'Nunito',sans-serif; font-weight: 700; font-size: 13px; color: #fff; }
+.user-info-role { font-size: 11px; color: rgba(255,255,255,.5); margin-top: 1px; }
+.btn-logout {
+  width: 100%; padding: 10px; background: var(--teal); color: #fff; border: none;
+  border-radius: 50px; font-family: 'Nunito', sans-serif; font-weight: 700; font-size: 13px;
+  cursor: pointer; transition: background .2s;
+}
+.btn-logout:hover { background: var(--teal-dk); }
+
+/* ── Main content ─────────────────────────────────────────────── */
+.nodo-content-area { flex: 1; padding: 20px 16px; overflow-y: auto; min-height: 0; }
+.page-panel { display: none; }
+.page-panel.active { display: block; animation: fadeIn .3s ease; }
+.page-header {
+  display: flex; align-items: flex-start; justify-content: space-between;
+  flex-wrap: wrap; gap: 12px; margin-bottom: 24px;
+}
+.page-title { font-family: 'Nunito',sans-serif; font-size: clamp(18px,4vw,24px); font-weight: 800; color: var(--navy); }
+.page-sub { font-size: 13px; color: var(--muted); margin-top: 2px; }
+.page-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+
+/* ── KPI Grid ──────────────────────────────────────────────────── */
+.kpi-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 20px; }
+@media (min-width: 600px) { .kpi-grid { grid-template-columns: repeat(4, 1fr); gap: 16px; } }
+.kpi-card {
+  background: var(--surface); border-radius: var(--r-md);
+  padding: 18px 18px 14px; border: 1.5px solid var(--border);
+  box-shadow: var(--shadow-sm);
+}
+.kpi-value {
+  font-family: 'Nunito', sans-serif; font-size: clamp(28px, 5vw, 38px);
+  font-weight: 900; color: var(--navy); line-height: 1;
+}
+.kpi-label { font-size: 12px; color: var(--muted); margin-top: 6px; }
+.kpi-icon { float: right; margin-top: -4px; opacity: .15; }
+
+/* ── Bottom grid ────────────────────────────────────────────────── */
+.bottom-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+@media (min-width: 700px) { .bottom-grid { grid-template-columns: 2fr 1fr; } }
+
+/* ── Cards ────────────────────────────────────────────────────── */
+.card { background: var(--surface); border-radius: var(--r-md); border: 1.5px solid var(--border); box-shadow: var(--shadow-sm); overflow: hidden; }
+.card-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 18px 20px 14px; border-bottom: 1px solid var(--border);
+}
+.card-title { font-family: 'Nunito',sans-serif; font-weight: 700; font-size: 15px; color: var(--navy); }
+.card-link { font-size: 12px; font-weight: 600; color: var(--teal); background: none; border: none; cursor: pointer; text-decoration: none; }
+.card-link:hover { text-decoration: underline; }
+
+/* Commitment rows */
+.commitment-row { display: flex; align-items: center; gap: 12px; padding: 12px 20px; border-bottom: 1px solid var(--border); }
+.commitment-row:last-child { border-bottom: none; }
+.commit-icon { width: 34px; height: 34px; border-radius: 50%; background: var(--teal-lt); display: grid; place-items: center; flex-shrink: 0; color: var(--teal-dk); }
+.commit-name { font-family: 'Nunito',sans-serif; font-weight: 700; font-size: 14px; color: var(--navy); }
+.commit-service { font-size: 12px; color: var(--muted); }
+.commit-time {
+  margin-left: auto; background: var(--teal-lt); color: var(--teal-dk);
+  font-size: 11px; font-weight: 700; padding: 3px 10px; border-radius: 50px;
+  white-space: nowrap;
+}
+.client-mini { display: flex; align-items: center; gap: 10px; padding: 10px 20px; border-bottom: 1px solid var(--border); }
+.client-mini:last-child { border-bottom: none; }
+.mini-avatar {
+  width: 30px; height: 30px; border-radius: 50%;
+  background: rgba(54,53,101,.1); font-family: 'Nunito',sans-serif;
+  font-weight: 800; font-size: 12px; color: var(--navy);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.mini-name { font-family: 'Nunito',sans-serif; font-weight: 700; font-size: 13px; color: var(--navy); }
+.mini-zone { font-size: 11px; color: var(--muted); }
+
+/* ── Clientes screen ──────────────────────────────────────────── */
+.search-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 16px; }
+.search-input-wrap {
+  flex: 1; min-width: 180px; max-width: 300px;
+  display: flex; align-items: center;
+  background: var(--surface); border: 1.5px solid var(--border);
+  border-radius: 50px; padding: 0 14px 0 12px; gap: 8px;
+}
+.search-input-wrap svg { color: var(--light); flex-shrink: 0; }
+.search-input-wrap input {
+  border: none; outline: none; flex: 1;
+  font-family: 'Manrope', sans-serif; font-size: 13px;
+  color: var(--text); background: transparent; padding: 9px 0;
+}
+.search-input-wrap input::placeholder { color: var(--light); }
+.chips-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.chip {
+  padding: 6px 14px; border-radius: 50px; font-size: 12.5px; font-weight: 600;
+  cursor: pointer; border: 1.5px solid var(--border);
+  background: var(--surface); color: var(--muted); transition: all .15s;
+}
+.chip.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.chip:hover:not(.active) { border-color: var(--navy); color: var(--navy); }
+.table-wrap { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; }
+th { font-size: 11px; font-weight: 700; letter-spacing: 0.5px; color: var(--light); text-transform: uppercase; padding: 12px 16px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+td { padding: 13px 16px; border-bottom: 1px solid var(--border); font-size: 13.5px; vertical-align: middle; }
+tr:last-child td { border-bottom: none; }
+tr:hover td { background: #fafafe; }
+.cliente-cell { display: flex; align-items: center; gap: 10px; }
+.cliente-avatar {
+  width: 30px; height: 30px; border-radius: 50%; background: var(--teal-lt);
+  font-family: 'Nunito',sans-serif; font-weight: 800; font-size: 12px; color: var(--teal-dk);
+  display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.cliente-name { font-family: 'Nunito',sans-serif; font-weight: 700; font-size: 13.5px; color: var(--navy); }
+.cliente-email { font-size: 11.5px; color: var(--muted); }
+.badge { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 50px; font-size: 12px; font-weight: 600; white-space: nowrap; }
+.badge::before { content:''; width:6px; height:6px; border-radius:50%; }
+.badge-teal  { background: var(--teal-lt); color: var(--teal-dk); }
+.badge-teal::before { background: var(--teal-dk); }
+.badge-red   { background: #FFEDEE; color: var(--red); }
+.badge-red::before { background: var(--red); }
+.badge-orange { background: var(--orange-lt); color: #CC7A00; }
+.badge-orange::before { background: var(--orange); }
+.badge-green { background: var(--green-lt); color: #2E8B6A; }
+.badge-green::before { background: var(--green); }
+.badge-purple { background: var(--purple-lt); color: var(--purple); }
+.badge-purple::before { background: var(--purple); }
+.badge-navy { background: rgba(54,53,101,.1); color: var(--navy); }
+.badge-navy::before { background: var(--navy); }
+.btn-sm {
+  padding: 6px 14px; border-radius: 50px;
+  font-family: 'Manrope',sans-serif; font-size: 12px; font-weight: 700;
+  cursor: pointer; transition: all .15s;
+  border: 1.5px solid var(--border); background: var(--surface); color: var(--navy);
+}
+.btn-sm:hover { border-color: var(--navy); background: #f5f5fc; }
+.btn-sm-teal { border-color: var(--teal); color: var(--teal); }
+.btn-sm-teal:hover { background: var(--teal-lt); border-color: var(--teal-dk); }
+.btn-sm-red { border-color: var(--red); color: var(--red); }
+.btn-sm-red:hover { background: #FFEDEE; }
+.btn-sm-green { border-color: var(--green); color: var(--green); }
+.btn-sm-green:hover { background: var(--green-lt); }
+
+/* ── Pipeline Kanban ──────────────────────────────────────────── */
+.kanban-board { display: flex; gap: 14px; overflow-x: auto; padding-bottom: 12px; }
+.kanban-col {
+  background: var(--bg); border-radius: var(--r-md);
+  border: 1.5px solid var(--border); min-width: 240px; flex: 1;
+  max-width: 280px;
+}
+.kanban-col-header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 14px 16px 12px;
+}
+.kanban-col-title { font-family: 'Nunito',sans-serif; font-weight: 700; font-size: 13px; color: var(--navy); }
+.kanban-count { background: rgba(54,53,101,.1); color: var(--navy); font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 50px; }
+.kanban-cards { padding: 0 10px 12px; display: flex; flex-direction: column; gap: 8px; }
+.kanban-card {
+  background: var(--surface); border-radius: var(--r-sm);
+  border: 1.5px solid var(--border); padding: 14px;
+  cursor: pointer; transition: box-shadow .15s, transform .1s;
+}
+.kanban-card:hover { box-shadow: var(--shadow-md); transform: translateY(-1px); }
+.kanban-card-name { font-family: 'Nunito',sans-serif; font-weight: 700; font-size: 13.5px; color: var(--navy); margin-bottom: 4px; }
+.kanban-card-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 10px; }
+.kanban-card-footer { display: flex; align-items: center; justify-content: space-between; }
+.kanban-card-value { font-family: 'Nunito',sans-serif; font-weight: 800; font-size: 13px; color: var(--teal-dk); }
+.kanban-card-date { font-size: 11px; color: var(--light); }
+.kanban-add-btn {
+  width: 100%; padding: 8px; margin: 0 10px 12px; width: calc(100% - 20px);
+  border: 1.5px dashed var(--border); border-radius: var(--r-sm);
+  background: none; color: var(--light); font-size: 12px; font-weight: 600;
+  cursor: pointer; transition: all .15s;
+}
+.kanban-add-btn:hover { border-color: var(--teal); color: var(--teal); background: var(--teal-lt); }
+
+/* ── Compromisos ──────────────────────────────────────────────── */
+.calendar-strip { display: flex; gap: 8px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 20px; }
+.cal-day {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 10px 14px; border-radius: var(--r-md); min-width: 52px;
+  cursor: pointer; border: 1.5px solid var(--border);
+  background: var(--surface); transition: all .15s;
+}
+.cal-day.active { background: var(--navy); border-color: var(--navy); }
+.cal-day-name { font-size: 10px; font-weight: 600; color: var(--muted); text-transform: uppercase; }
+.cal-day.active .cal-day-name { color: rgba(255,255,255,.6); }
+.cal-day-num { font-family: 'Nunito',sans-serif; font-weight: 800; font-size: 18px; color: var(--navy); margin-top: 2px; }
+.cal-day.active .cal-day-num { color: #fff; }
+.cal-day-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--teal); margin-top: 4px; }
+.cal-day.active .cal-day-dot { background: #fff; }
+.compromiso-item {
+  display: flex; align-items: flex-start; gap: 14px;
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background .1s;
+}
+.compromiso-item:hover { background: #fafafe; }
+.compromiso-item:last-child { border-bottom: none; }
+.compromiso-time-col { min-width: 56px; text-align: right; }
+.compromiso-time { font-family: 'Nunito',sans-serif; font-weight: 700; font-size: 13px; color: var(--navy); }
+.compromiso-ampm { font-size: 10px; color: var(--muted); }
+.compromiso-line { width: 2px; background: var(--border); margin-top: 4px; align-self: stretch; border-radius: 2px; }
+.compromiso-line.teal { background: var(--teal); }
+.compromiso-line.orange { background: var(--orange); }
+.compromiso-content { flex: 1; }
+.compromiso-name { font-family: 'Nunito',sans-serif; font-weight: 700; font-size: 14px; color: var(--navy); }
+.compromiso-desc { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.compromiso-badge { display: flex; gap: 6px; margin-top: 8px; }
+
+/* ── Empleados ────────────────────────────────────────────────── */
+.empleado-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px; }
+.empleado-card {
+  background: var(--surface); border-radius: var(--r-md);
+  border: 1.5px solid var(--border); padding: 20px;
+  display: flex; flex-direction: column; gap: 12px;
+  cursor: pointer; transition: box-shadow .15s, transform .1s;
+}
+.empleado-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); }
+.empleado-card-top { display: flex; align-items: center; gap: 12px; }
+.empleado-avatar-lg {
+  width: 48px; height: 48px; border-radius: 50%; flex-shrink: 0;
+  font-family: 'Nunito',sans-serif; font-weight: 800; font-size: 18px;
+  display: flex; align-items: center; justify-content: center; color: #fff;
+}
+.empleado-name { font-family: 'Nunito',sans-serif; font-weight: 700; font-size: 14px; color: var(--navy); }
+.empleado-role { font-size: 12px; color: var(--muted); }
+.empleado-stats { display: flex; gap: 16px; }
+.emp-stat { text-align: center; }
+.emp-stat-val { font-family: 'Nunito',sans-serif; font-weight: 800; font-size: 18px; color: var(--navy); }
+.emp-stat-lbl { font-size: 10px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.empleado-card-actions { display: flex; gap: 8px; }
+
+/* ── Reclutamiento ────────────────────────────────────────────── */
+.candidato-item {
+  display: flex; align-items: center; gap: 14px;
+  padding: 14px 20px; border-bottom: 1px solid var(--border);
+  transition: background .1s; cursor: pointer;
+}
+.candidato-item:hover { background: #fafafe; }
+.candidato-item:last-child { border-bottom: none; }
+.candidato-avatar {
+  width: 40px; height: 40px; border-radius: 50%; flex-shrink: 0;
+  font-family: 'Nunito',sans-serif; font-weight: 800; font-size: 15px;
+  display: flex; align-items: center; justify-content: center; color: #fff;
+}
+.candidato-name { font-family: 'Nunito',sans-serif; font-weight: 700; font-size: 13.5px; color: var(--navy); }
+.candidato-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.candidato-actions { margin-left: auto; display: flex; gap: 6px; }
+
+/* ── Almacén ──────────────────────────────────────────────────── */
+.producto-row { display: flex; align-items: center; gap: 14px; padding: 14px 20px; border-bottom: 1px solid var(--border); }
+.producto-row:last-child { border-bottom: none; }
+.producto-icon { width: 38px; height: 38px; border-radius: 10px; background: var(--bg); display: grid; place-items: center; flex-shrink: 0; color: var(--muted); }
+.producto-name { font-family: 'Nunito',sans-serif; font-weight: 700; font-size: 13.5px; color: var(--navy); }
+.producto-cat { font-size: 12px; color: var(--muted); margin-top: 1px; }
+.producto-stock { margin-left: auto; text-align: right; }
+.producto-cantidad { font-family: 'Nunito',sans-serif; font-weight: 800; font-size: 16px; color: var(--navy); }
+.producto-unidad { font-size: 11px; color: var(--muted); }
+.stock-low .producto-cantidad { color: var(--red); }
+
+/* ── Reportes ─────────────────────────────────────────────────── */
+.reporte-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 14px; margin-bottom: 20px; }
+.reporte-kpi {
+  background: var(--surface); border-radius: var(--r-md);
+  border: 1.5px solid var(--border); padding: 20px;
+}
+.reporte-kpi-val { font-family: 'Nunito',sans-serif; font-weight: 900; font-size: 30px; color: var(--navy); }
+.reporte-kpi-lbl { font-size: 12px; color: var(--muted); margin-top: 4px; }
+.reporte-kpi-trend { font-size: 12px; font-weight: 700; margin-top: 8px; }
+.trend-up { color: var(--green); }
+.trend-down { color: var(--red); }
+.bar-chart { padding: 20px; }
+.bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 12px; }
+.bar-label { min-width: 100px; font-size: 12px; color: var(--muted); text-align: right; }
+.bar-track { flex: 1; height: 8px; background: var(--bg); border-radius: 50px; overflow: hidden; }
+.bar-fill { height: 100%; border-radius: 50px; background: var(--teal); transition: width .8s ease; }
+.bar-value { min-width: 40px; font-family: 'Nunito',sans-serif; font-weight: 700; font-size: 13px; color: var(--navy); }
+
+/* ── Tickets ──────────────────────────────────────────────────── */
+.ticket-tabs { display: flex; gap: 6px; margin-bottom: 20px; flex-wrap: wrap; }
+.ticket-tab {
+  padding: 8px 18px; border-radius: 50px; font-size: 13px; font-weight: 700;
+  cursor: pointer; border: 1.5px solid var(--border);
+  background: var(--surface); color: var(--muted); transition: all .15s;
+}
+.ticket-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+.ticket-tab:hover:not(.active) { border-color: var(--navy); color: var(--navy); }
+.ticket-item {
+  padding: 16px 20px; border-bottom: 1px solid var(--border);
+  cursor: pointer; transition: background .1s;
+  display: flex; align-items: flex-start; gap: 14px;
+}
+.ticket-item:hover { background: #fafafe; }
+.ticket-item:last-child { border-bottom: none; }
+.ticket-priority-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; margin-top: 4px; }
+.priority-high { background: var(--red); }
+.priority-mid  { background: var(--orange); }
+.priority-low  { background: var(--green); }
+.ticket-title { font-family: 'Nunito',sans-serif; font-weight: 700; font-size: 14px; color: var(--navy); }
+.ticket-meta { font-size: 12px; color: var(--muted); margin-top: 3px; }
+.ticket-badges { margin-top: 8px; display: flex; gap: 6px; flex-wrap: wrap; }
+.ticket-actions { margin-left: auto; flex-shrink: 0; }
+
+/* ── Onboarding ───────────────────────────────────────────────── */
+.onboard-list { display: flex; flex-direction: column; gap: 12px; }
+.onboard-item {
+  background: var(--surface); border-radius: var(--r-md);
+  border: 1.5px solid var(--border); padding: 18px 20px;
+  display: flex; align-items: center; gap: 16px;
+  cursor: pointer; transition: box-shadow .15s;
+}
+.onboard-item:hover { box-shadow: var(--shadow-md); }
+.onboard-num {
+  width: 36px; height: 36px; border-radius: 50%; flex-shrink: 0;
+  background: var(--teal-lt); color: var(--teal-dk);
+  font-family: 'Nunito',sans-serif; font-weight: 800; font-size: 15px;
+  display: flex; align-items: center; justify-content: center;
+}
+.onboard-num.done { background: var(--green-lt); color: var(--green); }
+.onboard-title { font-family: 'Nunito',sans-serif; font-weight: 700; font-size: 14px; color: var(--navy); }
+.onboard-sub { font-size: 12px; color: var(--muted); margin-top: 2px; }
+.onboard-check { margin-left: auto; color: var(--light); }
+.onboard-check.done { color: var(--green); }
+.progress-bar-track { width: 100%; height: 8px; background: var(--bg); border-radius: 50px; overflow: hidden; margin: 12px 0 20px; }
+.progress-bar-fill { height: 100%; background: linear-gradient(90deg, var(--teal), var(--green)); border-radius: 50px; transition: width 1s ease; }
+
+/* ── Ficha Cliente ────────────────────────────────────────────── */
+.ficha-header { display: flex; align-items: flex-start; gap: 20px; margin-bottom: 24px; flex-wrap: wrap; }
+.ficha-avatar {
+  width: 72px; height: 72px; border-radius: var(--r-lg); flex-shrink: 0;
+  background: var(--teal-lt); font-family: 'Nunito',sans-serif;
+  font-weight: 900; font-size: 28px; color: var(--teal-dk);
+  display: flex; align-items: center; justify-content: center;
+}
+.ficha-title { font-family: 'Nunito',sans-serif; font-weight: 900; font-size: 22px; color: var(--navy); }
+.ficha-sub { font-size: 13px; color: var(--muted); margin-top: 4px; }
+.ficha-tabs { display: flex; border-bottom: 2px solid var(--border); margin-bottom: 20px; gap: 0; }
+.ficha-tab {
+  padding: 10px 18px; font-size: 13px; font-weight: 600; color: var(--muted);
+  border: none; background: none; cursor: pointer;
+  border-bottom: 2px solid transparent; margin-bottom: -2px; transition: all .15s;
+}
+.ficha-tab.active { color: var(--navy); border-bottom-color: var(--navy); font-weight: 700; }
+.ficha-tab:hover:not(.active) { color: var(--navy); }
+.info-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 16px; margin-bottom: 20px; }
+.info-item { }
+.info-label { font-size: 11px; font-weight: 700; color: var(--light); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 4px; }
+.info-value { font-size: 14px; font-weight: 600; color: var(--navy); }
+.section-title { font-family: 'Nunito',sans-serif; font-weight: 700; font-size: 15px; color: var(--navy); margin-bottom: 12px; }
+
+/* ── Mobile bottom nav ────────────────────────────────────────── */
+.mobile-bottom-nav {
+  display: flex; background: var(--surface); border-top: 1px solid var(--border);
+  position: fixed; bottom: 0; left: 0; right: 0; z-index: 80;
+}
+@media (min-width: 900px) { .mobile-bottom-nav { display: none; } }
+.bottom-nav-item {
+  flex: 1; display: flex; flex-direction: column; align-items: center;
+  justify-content: center; gap: 3px; padding: 8px 4px;
+  cursor: pointer; border: none; background: none;
+  color: var(--light); font-size: 9.5px; font-weight: 600; transition: color .15s;
+}
+.bottom-nav-item.active { color: var(--navy); }
+@media (max-width: 899px) { .nodo-content-area { padding-bottom: 72px; } }
+
+/* ── Modal ──────────────────────────────────────────────────────── */
+.modal-backdrop {
+  position: fixed; inset: 0; background: rgba(0,0,0,.4);
+  z-index: 300; display: none; align-items: center;
+  justify-content: center; padding: 16px;
+}
+.modal-backdrop.open { display: flex; animation: fadeIn .2s ease; }
+.modal {
+  background: var(--surface); border-radius: var(--r-xl);
+  width: 100%; max-width: 480px; max-height: 90vh;
+  overflow-y: auto; box-shadow: var(--shadow-lg);
+}
+.modal-lg { max-width: 600px; }
+.modal-header {
+  padding: 24px 24px 16px; border-bottom: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-between;
+}
+.modal-title { font-family: 'Nunito',sans-serif; font-weight: 800; font-size: 18px; color: var(--navy); }
+.modal-close {
+  background: none; border: none; cursor: pointer; color: var(--light);
+  padding: 4px; display: flex; align-items: center; transition: color .15s;
+}
+.modal-close:hover { color: var(--navy); }
+.modal-body { padding: 20px 24px; }
+.modal-body .form-group { margin-bottom: 14px; }
+.modal-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+@media (max-width: 400px) { .modal-row { grid-template-columns: 1fr; } }
+.modal-footer { padding: 16px 24px 24px; display: flex; justify-content: flex-end; gap: 10px; }
+.btn-outline {
+  padding: 10px 20px; border-radius: 50px; border: 1.5px solid var(--border);
+  background: var(--surface); color: var(--navy);
+  font-family: 'Manrope',sans-serif; font-weight: 700; font-size: 13.5px;
+  cursor: pointer; transition: all .15s;
+}
+.btn-outline:hover { border-color: var(--navy); background: #f5f5fc; }
+.btn-save {
+  padding: 10px 24px; border-radius: 50px; background: var(--teal); color: #fff;
+  border: none; font-family: 'Nunito',sans-serif; font-weight: 700; font-size: 13.5px;
+  cursor: pointer; transition: background .15s;
+}
+.btn-save:hover { background: var(--teal-dk); }
+.btn-danger {
+  padding: 10px 24px; border-radius: 50px; background: var(--red); color: #fff;
+  border: none; font-family: 'Nunito',sans-serif; font-weight: 700; font-size: 13.5px;
+  cursor: pointer; transition: background .15s;
+}
+.btn-danger:hover { background: #c73c4c; }
+
+/* ── Toast ──────────────────────────────────────────────────────── */
+.toast {
+  position: fixed; bottom: 80px; left: 50%; transform: translateX(-50%);
+  background: var(--navy); color: #fff;
+  font-family: 'Nunito',sans-serif; font-weight: 700; font-size: 14px;
+  padding: 12px 24px; border-radius: 50px;
+  box-shadow: var(--shadow-lg); z-index: 500;
+  opacity: 0; transition: opacity .3s, bottom .3s;
+  pointer-events: none; white-space: nowrap;
+}
+.toast.show { opacity: 1; bottom: 96px; }
+@media (min-width: 900px) { .toast.show { bottom: 24px; } .toast { bottom: 8px; } }
+
+/* ── Divider ─────────────────────────────────────────────────── */
+.divider { border: none; border-top: 1px solid var(--border); margin: 16px 0; }
+
+/* ── Back button ─────────────────────────────────────────────── */
+.btn-back {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; font-weight: 700; color: var(--muted);
+  background: none; border: none; cursor: pointer; padding: 0; margin-bottom: 16px;
+  transition: color .15s;
+}
+.btn-back:hover { color: var(--navy); }
+
+/* ── Tag input ───────────────────────────────────────────────── */
+.tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.tag { background: var(--teal-lt); color: var(--teal-dk); padding: 3px 10px; border-radius: 50px; font-size: 12px; font-weight: 600; }
+
+/* ── Stat row ────────────────────────────────────────────────── */
+.stat-row { display: flex; gap: 20px; padding: 16px 20px; border-bottom: 1px solid var(--border); flex-wrap: wrap; }
+.stat-item { text-align: center; }
+.stat-val { font-family: 'Nunito',sans-serif; font-weight: 800; font-size: 22px; color: var(--navy); }
+.stat-lbl { font-size: 11px; color: var(--muted); }
+
+/* Responsive */
+@media (max-width: 480px) {
+  .modal-row { grid-template-columns: 1fr; }
+  .kanban-col { min-width: 200px; }
+}
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════
+     VIEW 1 — LOGIN
+     ═══════════════════════════════════════════════════════ -->
+<div id="view-login" class="view active">
+  <div class="login-topbar">
+    <a class="doncella-logo" href="#"><span class="logo-colon">:</span>Doncella</a>
+  </div>
+  <div class="login-body">
+    <div class="login-card">
+      <div class="login-greeting">Hola 👋</div>
+      <div class="form-group">
+        <label class="form-label">Email</label>
+        <input class="form-input" type="email" placeholder="miemail@doncella.com.do" id="login-email">
+      </div>
+      <div class="form-group">
+        <label class="form-label">Contraseña</label>
+        <div class="input-wrap">
+          <input class="form-input" type="password" id="login-pass" placeholder="••••••••">
+          <button class="eye-btn" onclick="togglePass()">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <a href="#" class="forgot-link">¿Olvidaste tu contraseña?</a>
+      <button class="btn-primary" onclick="goToHub()">Login</button>
+      <button class="btn-google" onclick="goToHub()">
+        <svg width="18" height="18" viewBox="0 0 24 24">
+          <path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/>
+          <path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/>
+          <path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z" fill="#FBBC05"/>
+          <path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z" fill="#EA4335"/>
+        </svg>
+        Login con Google
+      </button>
+      <p class="signup-line">No tienes una cuenta? <a href="#">Solicítala aquí.</a></p>
+    </div>
+    <div class="login-mascot" style="position:relative;width:280px;flex-shrink:0;margin-left:40px;align-self:flex-end;">
+      <svg viewBox="0 0 280 340" fill="none" xmlns="http://www.w3.org/2000/svg" style="width:100%">
+        <ellipse cx="140" cy="300" rx="60" ry="12" fill="rgba(0,0,0,.12)"/>
+        <circle cx="140" cy="130" r="65" fill="#fff" opacity=".15"/>
+        <circle cx="140" cy="130" r="55" fill="#fff" opacity=".1"/>
+        <text x="140" y="148" text-anchor="middle" font-size="72" font-family="Nunito">👩</text>
+        <text x="140" y="230" text-anchor="middle" font-size="14" fill="rgba(255,255,255,.7)" font-family="Manrope">Doncella</text>
+      </svg>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     VIEW 2 — APP HUB
+     ═══════════════════════════════════════════════════════ -->
+<div id="view-hub" class="view">
+  <nav class="hub-nav">
+    <a class="doncella-logo" href="#"><span class="logo-colon">:</span>Doncella</a>
+    <div class="nav-right" style="position:relative;">
+      <button class="grid-icon-btn" id="hub-grid-btn" onclick="toggleDropdown()">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+          <rect x="3" y="3" width="4" height="4" rx="1"/><rect x="10" y="3" width="4" height="4" rx="1"/><rect x="17" y="3" width="4" height="4" rx="1"/>
+          <rect x="3" y="10" width="4" height="4" rx="1"/><rect x="10" y="10" width="4" height="4" rx="1"/><rect x="17" y="10" width="4" height="4" rx="1"/>
+          <rect x="3" y="17" width="4" height="4" rx="1"/><rect x="10" y="17" width="4" height="4" rx="1"/><rect x="17" y="17" width="4" height="4" rx="1"/>
+        </svg>
+      </button>
+      <div class="user-avatar" onclick="toggleDropdown()">CA</div>
+      <div class="user-dropdown" id="hub-dropdown">
+        <div class="dropdown-header">
+          <div class="dropdown-name">Cynthia Aponte</div>
+          <div class="dropdown-email">cynthia@doncella.com.do</div>
+        </div>
+        <div class="dropdown-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M6 20v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/></svg>
+          Mi Perfil
+        </div>
+        <div class="dropdown-item">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+          Admin Settings
+        </div>
+        <div class="dropdown-item" onclick="goToLogin()">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+          Sign Out
+        </div>
+      </div>
+    </div>
+  </nav>
+  <div class="hub-body">
+    <h1 class="hub-greeting">Hola, Cynthia 👋</h1>
+    <div class="app-grid">
+      <div class="app-item" onclick="goToNodo()">
+        <div class="app-icon-wrap icon-nodo">
+          <svg viewBox="0 0 60 60" fill="none">
+            <circle cx="30" cy="18" r="6" fill="var(--teal)"/>
+            <circle cx="15" cy="42" r="6" fill="var(--teal)"/>
+            <circle cx="45" cy="42" r="6" fill="var(--teal)"/>
+            <line x1="30" y1="24" x2="15" y2="36" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="30" y1="24" x2="45" y2="36" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"/>
+            <line x1="15" y1="42" x2="45" y2="42" stroke="var(--teal)" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <span class="app-label">Nodo</span>
+      </div>
+      <div class="app-item" onclick="showToast('Humano próximamente')">
+        <div class="app-icon-wrap icon-humano">
+          <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="20" r="8" fill="rgba(255,255,255,.8)"/><path d="M12 48c0-9.94 8.06-18 18-18s18 8.06 18 18" stroke="rgba(255,255,255,.8)" stroke-width="3" stroke-linecap="round" fill="none"/></svg>
+        </div>
+        <span class="app-label">Humano</span>
+      </div>
+      <div class="app-item" onclick="showToast('Quote Machine próximamente')">
+        <div class="app-icon-wrap icon-quote">
+          <svg viewBox="0 0 60 60" fill="none"><rect x="10" y="14" width="40" height="28" rx="6" fill="rgba(255,255,255,.15)" stroke="rgba(255,255,255,.3)" stroke-width="1.5"/><path d="M22 26c0-2.2 1.8-4 4-4v8c-2.2 0-4-1.8-4-4z" fill="rgba(255,255,255,.8)"/><path d="M30 26c0-2.2 1.8-4 4-4v8c-2.2 0-4-1.8-4-4z" fill="rgba(255,255,255,.8)"/></svg>
+        </div>
+        <span class="app-label">Quote Machine</span>
+      </div>
+      <div class="app-item" onclick="showToast('Sonrisas próximamente')">
+        <div class="app-icon-wrap icon-sonrisa">
+          <svg viewBox="0 0 60 60" fill="none"><circle cx="30" cy="30" r="18" fill="rgba(255,255,255,.2)" stroke="rgba(255,255,255,.5)" stroke-width="2"/><path d="M22 34c0 0 3 5 8 5s8-5 8-5" stroke="#fff" stroke-width="2.5" stroke-linecap="round" fill="none"/><circle cx="24" cy="26" r="2.5" fill="#fff"/><circle cx="36" cy="26" r="2.5" fill="#fff"/></svg>
+        </div>
+        <span class="app-label">Sonrisas</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════════
+     VIEW 3 — NODO APP
+     ═══════════════════════════════════════════════════════ -->
+<div id="view-nodo" class="view">
+  <header class="nodo-topbar">
+    <button class="hamburger-btn" onclick="toggleSidebar()">
+      <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/>
+      </svg>
+    </button>
+    <span class="nodo-logo-text">N<span>o</span>do</span>
+    <div class="user-pill"><div class="user-pill-avatar">CA</div></div>
+  </header>
+
+  <div class="sidebar-backdrop" id="sidebar-backdrop" onclick="closeSidebar()"></div>
+
+  <div class="nodo-shell">
+    <!-- Sidebar -->
+    <aside class="nodo-sidebar" id="nodo-sidebar">
+      <div class="sidebar-header">
+        <div class="sidebar-logo"><span>:</span>Doncella · Nodo</div>
+        <div style="margin-top:12px;">
+          <button class="btn-back" onclick="goToHub()" style="color:rgba(255,255,255,.4);font-size:12px;">
+            <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+            Volver al Hub
+          </button>
+        </div>
+      </div>
+
+      <div class="sidebar-section-label">Principal</div>
+      <div class="sidebar-nav">
+        <button class="nav-item active" onclick="showPanel('dashboard',this)">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+          Home
+        </button>
+        <button class="nav-item" onclick="showPanel('compromisos',this)">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+          Compromisos
+        </button>
+      </div>
+
+      <div class="sidebar-section-label">Ventas</div>
+      <div class="sidebar-nav">
+        <button class="nav-item" onclick="showPanel('clientes',this)">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+          Clientes
+        </button>
+        <button class="nav-item" onclick="showPanel('pipeline',this)">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Pipeline
+        </button>
+        <button class="nav-item" onclick="showPanel('onboarding',this)">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M6 2L3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/></svg>
+          Onboarding
+        </button>
+      </div>
+
+      <div class="sidebar-section-label">Personal</div>
+      <div class="sidebar-nav">
+        <button class="nav-item" onclick="showPanel('empleados',this)">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          Empleados
+        </button>
+        <button class="nav-item" onclick="showPanel('reclutamiento',this)">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          Reclutamiento
+        </button>
+      </div>
+
+      <div class="sidebar-section-label">Operaciones</div>
+      <div class="sidebar-nav">
+        <button class="nav-item" onclick="showPanel('almacen',this)">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+          Almacén
+        </button>
+        <button class="nav-item" onclick="showPanel('reportes',this)">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+          Reportes
+        </button>
+      </div>
+
+      <div class="sidebar-section-label">Tickets</div>
+      <div class="sidebar-nav">
+        <button class="nav-item" onclick="showPanel('t-cliente',this)">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+          Solicitud Cliente <span class="nav-badge">3</span>
+        </button>
+        <button class="nav-item" onclick="showPanel('t-personal',this)">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/></svg>
+          Solicitud Personal <span class="nav-badge">2</span>
+        </button>
+        <button class="nav-item" onclick="showPanel('t-productos',this)">
+          <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
+          Solicitud Productos <span class="nav-badge">1</span>
+        </button>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="user-info-row">
+          <div class="user-info-avatar">CA</div>
+          <div>
+            <div class="user-info-name">Cynthia Aponte</div>
+            <div class="user-info-role">Administrador</div>
+          </div>
+        </div>
+        <button class="btn-logout" onclick="goToLogin()">Cerrar Sesión</button>
+      </div>
+    </aside>
+
+    <!-- Main content area -->
+    <main class="nodo-content-area">
+
+      <!-- ── DASHBOARD ─────────────────────────────────────────── -->
+      <div id="panel-dashboard" class="page-panel active">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Buen día, Cynthia 👋</div>
+            <div class="page-sub">Miércoles, 11 de marzo 2026</div>
+          </div>
+          <button class="btn-sm" onclick="showPanel('compromisos', document.querySelector('[onclick*=compromisos]'))">Ver agenda</button>
+        </div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <svg class="kpi-icon" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+            <div class="kpi-value">24</div>
+            <div class="kpi-label">Clientes Activos</div>
+          </div>
+          <div class="kpi-card">
+            <svg class="kpi-icon" width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            <div class="kpi-value">8</div>
+            <div class="kpi-label">Compromisos Hoy</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value" style="color:var(--red)">6</div>
+            <div class="kpi-label">Tickets Abiertos</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-value" style="color:var(--green)">5</div>
+            <div class="kpi-label">En Onboarding</div>
+          </div>
+        </div>
+        <div class="bottom-grid">
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Compromisos de hoy</span>
+              <button class="card-link" onclick="showPanelFromLink('compromisos')">Ver todos</button>
+            </div>
+            <div class="commitment-row">
+              <div class="commit-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <div><div class="commit-name">Banco Central</div><div class="commit-service">Lavado Alfombras</div></div>
+              <span class="commit-time">09:00 AM</span>
+            </div>
+            <div class="commitment-row">
+              <div class="commit-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <div><div class="commit-name">Embajada Americana</div><div class="commit-service">Control de Plagas</div></div>
+              <span class="commit-time">02:00 PM</span>
+            </div>
+            <div class="commitment-row">
+              <div class="commit-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
+              <div><div class="commit-name">Ikea Santo Domingo</div><div class="commit-service">Limpieza General</div></div>
+              <span class="commit-time">06:00 AM</span>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-header">
+              <span class="card-title">Mis Clientes</span>
+              <button class="card-link" onclick="showPanelFromLink('clientes')">Ver todos</button>
+            </div>
+            <div class="client-mini"><div class="mini-avatar">BC</div><div><div class="mini-name">Banco Central</div><div class="mini-zone">Zona Colonial</div></div></div>
+            <div class="client-mini"><div class="mini-avatar">EA</div><div><div class="mini-name">Embajada Americana</div><div class="mini-zone">Arroyo Hondo</div></div></div>
+            <div class="client-mini"><div class="mini-avatar">IK</div><div><div class="mini-name">Ikea SD</div><div class="mini-zone">Piantini</div></div></div>
+            <div class="client-mini"><div class="mini-avatar">PH</div><div><div class="mini-name">Plaza HM</div><div class="mini-zone">Bella Vista</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── COMPROMISOS ───────────────────────────────────────── -->
+      <div id="panel-compromisos" class="page-panel">
+        <div class="page-header">
+          <div>
+            <div class="page-title">Compromisos</div>
+            <div class="page-sub">Agenda operativa del mes</div>
+          </div>
+          <div class="page-actions">
+            <button class="btn-sm" onclick="openModal('modal-compromiso')">+ Nuevo</button>
+          </div>
+        </div>
+        <div class="calendar-strip" id="cal-strip"></div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Agenda del día</span><span class="badge badge-teal" style="font-size:11px;">8 compromisos</span></div>
+          <div class="compromiso-item" onclick="openModal('modal-compromiso-ver')">
+            <div class="compromiso-time-col"><div class="compromiso-time">06:00</div><div class="compromiso-ampm">AM</div></div>
+            <div class="compromiso-line teal" style="width:2px;min-height:40px;"></div>
+            <div class="compromiso-content">
+              <div class="compromiso-name">Ikea Santo Domingo</div>
+              <div class="compromiso-desc">Limpieza General — Equipo A (4 personas)</div>
+              <div class="compromiso-badge"><span class="badge badge-teal">Confirmado</span><span class="badge badge-navy">Piantini</span></div>
+            </div>
+          </div>
+          <div class="compromiso-item" onclick="openModal('modal-compromiso-ver')">
+            <div class="compromiso-time-col"><div class="compromiso-time">09:00</div><div class="compromiso-ampm">AM</div></div>
+            <div class="compromiso-line teal" style="width:2px;min-height:40px;"></div>
+            <div class="compromiso-content">
+              <div class="compromiso-name">Banco Central</div>
+              <div class="compromiso-desc">Lavado de Alfombras — Carlos Reyes</div>
+              <div class="compromiso-badge"><span class="badge badge-teal">Confirmado</span><span class="badge badge-navy">Zona Colonial</span></div>
+            </div>
+          </div>
+          <div class="compromiso-item" onclick="openModal('modal-compromiso-ver')">
+            <div class="compromiso-time-col"><div class="compromiso-time">11:30</div><div class="compromiso-ampm">AM</div></div>
+            <div class="compromiso-line orange" style="width:2px;min-height:40px;"></div>
+            <div class="compromiso-content">
+              <div class="compromiso-name">Hotel NH Capicúa</div>
+              <div class="compromiso-desc">Limpieza de Cristales — Pendiente confirmación</div>
+              <div class="compromiso-badge"><span class="badge badge-orange">Pendiente</span><span class="badge badge-navy">Naco</span></div>
+            </div>
+          </div>
+          <div class="compromiso-item" onclick="openModal('modal-compromiso-ver')">
+            <div class="compromiso-time-col"><div class="compromiso-time">02:00</div><div class="compromiso-ampm">PM</div></div>
+            <div class="compromiso-line teal" style="width:2px;min-height:40px;"></div>
+            <div class="compromiso-content">
+              <div class="compromiso-name">Embajada Americana</div>
+              <div class="compromiso-desc">Control de Plagas — Mensual</div>
+              <div class="compromiso-badge"><span class="badge badge-teal">Confirmado</span><span class="badge badge-navy">Arroyo Hondo</span></div>
+            </div>
+          </div>
+          <div class="compromiso-item" onclick="openModal('modal-compromiso-ver')">
+            <div class="compromiso-time-col"><div class="compromiso-time">04:00</div><div class="compromiso-ampm">PM</div></div>
+            <div class="compromiso-line teal" style="width:2px;min-height:40px;"></div>
+            <div class="compromiso-content">
+              <div class="compromiso-name">Plaza HM</div>
+              <div class="compromiso-desc">Limpieza Profunda — Equipo B</div>
+              <div class="compromiso-badge"><span class="badge badge-teal">Confirmado</span><span class="badge badge-navy">Bella Vista</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── CLIENTES ──────────────────────────────────────────── -->
+      <div id="panel-clientes" class="page-panel">
+        <div class="page-header">
+          <div><div class="page-title">Clientes</div><div class="page-sub">Gestión de clientes activos</div></div>
+          <button class="btn-primary" style="width:auto;padding:10px 20px;margin:0;font-size:13px;" onclick="openModal('modal-nuevo-cliente')">+ Nuevo Cliente</button>
+        </div>
+        <div class="search-row">
+          <div class="search-input-wrap">
+            <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            <input type="text" placeholder="Buscar cliente..." id="client-search" oninput="filterClients()">
+          </div>
+          <div class="chips-row">
+            <div class="chip active" onclick="setChip(this,'todos')">Todos</div>
+            <div class="chip" onclick="setChip(this,'activos')">Activos</div>
+            <div class="chip" onclick="setChip(this,'pendiente')">Pendiente</div>
+            <div class="chip" onclick="setChip(this,'inactivos')">Inactivos</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="table-wrap">
+            <table id="client-table">
+              <thead>
+                <tr><th>CLIENTE</th><th>ZONA</th><th>CONTACTO</th><th>ESTADO</th><th>ACCIONES</th></tr>
+              </thead>
+              <tbody>
+                <tr data-estado="activo">
+                  <td><div class="cliente-cell"><div class="cliente-avatar">BC</div><div><div class="cliente-name">Banco Central</div><div class="cliente-email">info@bancocentral.gov.do</div></div></div></td>
+                  <td>Zona Colonial</td><td>María García</td>
+                  <td><span class="badge badge-teal">Activo</span></td>
+                  <td><button class="btn-sm" onclick="openFicha('Banco Central','BC','Zona Colonial','María García','activo')">Ver Ficha</button></td>
+                </tr>
+                <tr data-estado="activo">
+                  <td><div class="cliente-cell"><div class="cliente-avatar">EA</div><div><div class="cliente-name">Embajada Americana</div><div class="cliente-email">admin@usembassy.gov</div></div></div></td>
+                  <td>Arroyo Hondo</td><td>John Smith</td>
+                  <td><span class="badge badge-teal">Activo</span></td>
+                  <td><button class="btn-sm" onclick="openFicha('Embajada Americana','EA','Arroyo Hondo','John Smith','activo')">Ver Ficha</button></td>
+                </tr>
+                <tr data-estado="pendiente">
+                  <td><div class="cliente-cell"><div class="cliente-avatar">IK</div><div><div class="cliente-name">Ikea Santo Domingo</div><div class="cliente-email">ops@ikea.com.do</div></div></div></td>
+                  <td>Piantini</td><td>Ana Martínez</td>
+                  <td><span class="badge badge-orange">Pendiente Arranque</span></td>
+                  <td><button class="btn-sm" onclick="openFicha('Ikea Santo Domingo','IK','Piantini','Ana Martínez','pendiente')">Ver Ficha</button></td>
+                </tr>
+                <tr data-estado="activo">
+                  <td><div class="cliente-cell"><div class="cliente-avatar">PH</div><div><div class="cliente-name">Plaza HM</div><div class="cliente-email">admin@plazahm.com</div></div></div></td>
+                  <td>Bella Vista</td><td>Carlos Reyes</td>
+                  <td><span class="badge badge-teal">Activo</span></td>
+                  <td><button class="btn-sm" onclick="openFicha('Plaza HM','PH','Bella Vista','Carlos Reyes','activo')">Ver Ficha</button></td>
+                </tr>
+                <tr data-estado="inactivo">
+                  <td><div class="cliente-cell"><div class="cliente-avatar">OE</div><div><div class="cliente-name">Oficinas Elite</div><div class="cliente-email">contact@oficinasélite.com</div></div></div></td>
+                  <td>Santiago</td><td>Patricia Cruz</td>
+                  <td><span class="badge badge-red">Inactivo</span></td>
+                  <td><button class="btn-sm" onclick="openFicha('Oficinas Elite','OE','Santiago','Patricia Cruz','inactivo')">Ver Ficha</button></td>
+                </tr>
+                <tr data-estado="activo">
+                  <td><div class="cliente-cell"><div class="cliente-avatar">NH</div><div><div class="cliente-name">Hotel NH Capicúa</div><div class="cliente-email">hk@nhcapicua.com</div></div></div></td>
+                  <td>Naco</td><td>Roberto Díaz</td>
+                  <td><span class="badge badge-teal">Activo</span></td>
+                  <td><button class="btn-sm" onclick="openFicha('Hotel NH Capicúa','NH','Naco','Roberto Díaz','activo')">Ver Ficha</button></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── FICHA CLIENTE ─────────────────────────────────────── -->
+      <div id="panel-ficha" class="page-panel">
+        <button class="btn-back" onclick="showPanelFromLink('clientes')">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+          Volver a Clientes
+        </button>
+        <div class="ficha-header">
+          <div class="ficha-avatar" id="ficha-avatar">BC</div>
+          <div>
+            <div class="ficha-title" id="ficha-title">Banco Central</div>
+            <div class="ficha-sub" id="ficha-sub">Zona Colonial · Activo</div>
+            <div style="margin-top:10px;display:flex;gap:8px;">
+              <button class="btn-sm btn-sm-teal" onclick="openModal('modal-editar-cliente')">Editar</button>
+              <button class="btn-sm" onclick="openModal('modal-compromiso')">+ Compromiso</button>
+              <button class="btn-sm" onclick="openModal('modal-ticket')">+ Ticket</button>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="margin-bottom:14px;">
+          <div class="stat-row">
+            <div class="stat-item"><div class="stat-val">18</div><div class="stat-lbl">Compromisos</div></div>
+            <div class="stat-item"><div class="stat-val">3</div><div class="stat-lbl">Tickets Abiertos</div></div>
+            <div class="stat-item"><div class="stat-val">14</div><div class="stat-lbl">Meses Activo</div></div>
+            <div class="stat-item"><div class="stat-val" style="color:var(--green)">98%</div><div class="stat-lbl">Satisfacción</div></div>
+          </div>
+        </div>
+        <div class="ficha-tabs">
+          <button class="ficha-tab active" onclick="fichaTab(this,'ficha-info')">Información</button>
+          <button class="ficha-tab" onclick="fichaTab(this,'ficha-compromisos')">Compromisos</button>
+          <button class="ficha-tab" onclick="fichaTab(this,'ficha-tickets')">Tickets</button>
+          <button class="ficha-tab" onclick="fichaTab(this,'ficha-notas')">Notas</button>
+        </div>
+        <div id="ficha-info" class="ficha-section">
+          <div class="card" style="padding:20px 24px;">
+            <div class="info-grid">
+              <div class="info-item"><div class="info-label">RNC</div><div class="info-value">4-01-01234-5</div></div>
+              <div class="info-item"><div class="info-label">Teléfono</div><div class="info-value">809-221-9111</div></div>
+              <div class="info-item"><div class="info-label">Contacto</div><div class="info-value" id="ficha-contacto">María García</div></div>
+              <div class="info-item"><div class="info-label">Email</div><div class="info-value">info@bancocentral.gov.do</div></div>
+              <div class="info-item"><div class="info-label">Dirección</div><div class="info-value">Av. Pedro Henríquez Ureña 452</div></div>
+              <div class="info-item"><div class="info-label">Frecuencia</div><div class="info-value">3x por semana</div></div>
+              <div class="info-item"><div class="info-label">Inicio Contrato</div><div class="info-value">Ene 2025</div></div>
+              <div class="info-item"><div class="info-label">Renovación</div><div class="info-value">Ene 2026</div></div>
+            </div>
+            <hr class="divider">
+            <div class="section-title">Servicios contratados</div>
+            <div class="tag-row">
+              <span class="tag">Limpieza Diaria</span>
+              <span class="tag">Lavado Alfombras</span>
+              <span class="tag">Control Plagas Mensual</span>
+              <span class="tag">Cristales Quincenal</span>
+            </div>
+          </div>
+        </div>
+        <div id="ficha-compromisos" class="ficha-section" style="display:none;">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Próximos Compromisos</span><button class="btn-sm btn-sm-teal" onclick="openModal('modal-compromiso')" style="font-size:12px;padding:6px 12px;">+ Nuevo</button></div>
+            <div class="commitment-row"><div class="commit-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="commit-name">Lavado Alfombras</div><div class="commit-service">Mié 15 Mar · 09:00 AM</div></div><span class="badge badge-teal">Confirmado</span></div>
+            <div class="commitment-row"><div class="commit-icon"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><div><div class="commit-name">Control de Plagas</div><div class="commit-service">Vie 17 Mar · 11:00 AM</div></div><span class="badge badge-orange">Pendiente</span></div>
+          </div>
+        </div>
+        <div id="ficha-tickets" class="ficha-section" style="display:none;">
+          <div class="card">
+            <div class="card-header"><span class="card-title">Tickets Abiertos</span><button class="btn-sm btn-sm-teal" onclick="openModal('modal-ticket')" style="font-size:12px;padding:6px 12px;">+ Ticket</button></div>
+            <div class="ticket-item"><div class="ticket-priority-dot priority-high"></div><div><div class="ticket-title">Equipo de limpieza faltó</div><div class="ticket-meta">Abierto hace 2 días · Alta prioridad</div></div><div class="ticket-actions"><span class="badge badge-red">Abierto</span></div></div>
+            <div class="ticket-item"><div class="ticket-priority-dot priority-mid"></div><div><div class="ticket-title">Solicitud uniforme adicional</div><div class="ticket-meta">Abierto hace 5 días · Media prioridad</div></div><div class="ticket-actions"><span class="badge badge-orange">En Revisión</span></div></div>
+          </div>
+        </div>
+        <div id="ficha-notas" class="ficha-section" style="display:none;">
+          <div class="card" style="padding:20px 24px;">
+            <div class="section-title">Notas del cliente</div>
+            <div style="font-size:14px;color:var(--muted);line-height:1.7;margin-bottom:16px;">
+              Cliente institucional con protocolo de seguridad estricto. Siempre coordinar con encargado previo a la visita. Requiere uniformes identificados y firma de entrada/salida.
+            </div>
+            <button class="btn-outline" style="font-size:13px;padding:8px 20px;" onclick="showToast('Nota guardada')">Guardar nota</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── PIPELINE ──────────────────────────────────────────── -->
+      <div id="panel-pipeline" class="page-panel">
+        <div class="page-header">
+          <div><div class="page-title">Pipeline</div><div class="page-sub">Embudo de ventas — 9 prospectos</div></div>
+          <button class="btn-primary" style="width:auto;padding:10px 20px;margin:0;font-size:13px;" onclick="openModal('modal-prospecto')">+ Prospecto</button>
+        </div>
+        <div class="kanban-board">
+          <div class="kanban-col">
+            <div class="kanban-col-header"><span class="kanban-col-title">Contacto Inicial</span><span class="kanban-count">3</span></div>
+            <div class="kanban-cards">
+              <div class="kanban-card" onclick="openModal('modal-prospecto-ver')"><div class="kanban-card-name">Clínica La Esperanza</div><div class="kanban-card-sub">Limpieza hospitalaria</div><div class="kanban-card-footer"><span class="kanban-card-value">RD$45,000/mes</span><span class="kanban-card-date">Hoy</span></div></div>
+              <div class="kanban-card" onclick="openModal('modal-prospecto-ver')"><div class="kanban-card-name">Torre Empresarial SD</div><div class="kanban-card-sub">Limpieza de oficinas</div><div class="kanban-card-footer"><span class="kanban-card-value">RD$120,000/mes</span><span class="kanban-card-date">Ayer</span></div></div>
+              <div class="kanban-card" onclick="openModal('modal-prospecto-ver')"><div class="kanban-card-name">Restaurante Mango</div><div class="kanban-card-sub">Limpieza nocturna</div><div class="kanban-card-footer"><span class="kanban-card-value">RD$25,000/mes</span><span class="kanban-card-date">8 Mar</span></div></div>
+            </div>
+            <button class="kanban-add-btn" onclick="openModal('modal-prospecto')">+ Agregar</button>
+          </div>
+          <div class="kanban-col">
+            <div class="kanban-col-header"><span class="kanban-col-title">Cotización Enviada</span><span class="kanban-count">2</span></div>
+            <div class="kanban-cards">
+              <div class="kanban-card" onclick="openModal('modal-prospecto-ver')"><div class="kanban-card-name">Supermercado La Fe</div><div class="kanban-card-sub">Limpieza + Control Plagas</div><div class="kanban-card-footer"><span class="kanban-card-value">RD$85,000/mes</span><span class="kanban-card-date">5 Mar</span></div></div>
+              <div class="kanban-card" onclick="openModal('modal-prospecto-ver')"><div class="kanban-card-name">Centro Médico UCE</div><div class="kanban-card-sub">Limpieza especializada</div><div class="kanban-card-footer"><span class="kanban-card-value">RD$60,000/mes</span><span class="kanban-card-date">3 Mar</span></div></div>
+            </div>
+            <button class="kanban-add-btn" onclick="openModal('modal-prospecto')">+ Agregar</button>
+          </div>
+          <div class="kanban-col">
+            <div class="kanban-col-header"><span class="kanban-col-title">Negociación</span><span class="kanban-count">2</span></div>
+            <div class="kanban-cards">
+              <div class="kanban-card" onclick="openModal('modal-prospecto-ver')"><div class="kanban-card-name">Hotel V Centenario</div><div class="kanban-card-sub">Limpieza habitaciones</div><div class="kanban-card-footer"><span class="kanban-card-value">RD$180,000/mes</span><span class="kanban-card-date">28 Feb</span></div></div>
+              <div class="kanban-card" onclick="openModal('modal-prospecto-ver')"><div class="kanban-card-name">Banco Popular</div><div class="kanban-card-sub">48 sucursales</div><div class="kanban-card-footer"><span class="kanban-card-value">RD$320,000/mes</span><span class="kanban-card-date">1 Mar</span></div></div>
+            </div>
+            <button class="kanban-add-btn" onclick="openModal('modal-prospecto')">+ Agregar</button>
+          </div>
+          <div class="kanban-col">
+            <div class="kanban-col-header"><span class="kanban-col-title">Cierre</span><span class="kanban-count">2</span></div>
+            <div class="kanban-cards">
+              <div class="kanban-card" onclick="openModal('modal-prospecto-ver')"><div class="kanban-card-name">Parque Industrial Itabo</div><div class="kanban-card-sub">Limpieza industrial</div><div class="kanban-card-footer"><span class="kanban-card-value">RD$200,000/mes</span><span class="kanban-card-date">20 Feb</span></div></div>
+              <div class="kanban-card" onclick="openModal('modal-prospecto-ver')"><div class="kanban-card-name">Colegio La Salle</div><div class="kanban-card-sub">Limpieza escolar</div><div class="kanban-card-footer"><span class="kanban-card-value">RD$55,000/mes</span><span class="kanban-card-date">22 Feb</span></div></div>
+            </div>
+            <button class="kanban-add-btn" onclick="openModal('modal-prospecto')">+ Agregar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ONBOARDING ─────────────────────────────────────────── -->
+      <div id="panel-onboarding" class="page-panel">
+        <div class="page-header">
+          <div><div class="page-title">Onboarding</div><div class="page-sub">Proceso de arranque para nuevos clientes</div></div>
+          <button class="btn-primary" style="width:auto;padding:10px 20px;margin:0;font-size:13px;" onclick="openModal('modal-onboarding')">+ Iniciar</button>
+        </div>
+        <div style="margin-bottom:20px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;">
+            <span style="font-size:13px;font-weight:600;color:var(--muted)">Ikea Santo Domingo — Progreso</span>
+            <span style="font-family:'Nunito',sans-serif;font-weight:800;font-size:14px;color:var(--teal-dk)">60%</span>
+          </div>
+          <div class="progress-bar-track"><div class="progress-bar-fill" style="width:60%"></div></div>
+        </div>
+        <div class="onboard-list">
+          <div class="onboard-item">
+            <div class="onboard-num done">✓</div>
+            <div><div class="onboard-title">Firma de Contrato</div><div class="onboard-sub">Completado el 1 Mar 2026</div></div>
+            <div class="onboard-check done"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          </div>
+          <div class="onboard-item">
+            <div class="onboard-num done">✓</div>
+            <div><div class="onboard-title">Levantamiento del Local</div><div class="onboard-sub">Completado el 3 Mar 2026</div></div>
+            <div class="onboard-check done"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          </div>
+          <div class="onboard-item">
+            <div class="onboard-num done">✓</div>
+            <div><div class="onboard-title">Asignación de Equipo</div><div class="onboard-sub">Completado el 5 Mar 2026</div></div>
+            <div class="onboard-check done"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg></div>
+          </div>
+          <div class="onboard-item" onclick="openModal('modal-onboarding-step')">
+            <div class="onboard-num">4</div>
+            <div><div class="onboard-title">Entrega de Uniformes e Insumos</div><div class="onboard-sub">Pendiente — Programado 13 Mar</div></div>
+            <div class="onboard-check"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg></div>
+          </div>
+          <div class="onboard-item" onclick="openModal('modal-onboarding-step')">
+            <div class="onboard-num">5</div>
+            <div><div class="onboard-title">Primera Visita de Supervisión</div><div class="onboard-sub">Pendiente — Programado 14 Mar</div></div>
+            <div class="onboard-check"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg></div>
+          </div>
+          <div class="onboard-item">
+            <div class="onboard-num">6</div>
+            <div><div class="onboard-title">Aprobación Final del Cliente</div><div class="onboard-sub">Pendiente</div></div>
+            <div class="onboard-check"><svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/></svg></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── EMPLEADOS ──────────────────────────────────────────── -->
+      <div id="panel-empleados" class="page-panel">
+        <div class="page-header">
+          <div><div class="page-title">Empleados</div><div class="page-sub">Gestión del equipo operativo</div></div>
+          <button class="btn-primary" style="width:auto;padding:10px 20px;margin:0;font-size:13px;" onclick="openModal('modal-empleado')">+ Empleado</button>
+        </div>
+        <div class="search-row">
+          <div class="search-input-wrap"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Buscar empleado..." oninput="filterEmpleados(this)"></div>
+          <div class="chips-row">
+            <div class="chip active" onclick="setChip(this,'todos-emp')">Todos</div>
+            <div class="chip" onclick="setChip(this,'activo-emp')">Activos</div>
+            <div class="chip" onclick="setChip(this,'inactivo-emp')">Inactivos</div>
+          </div>
+        </div>
+        <div class="empleado-grid" id="empleado-grid">
+          <div class="empleado-card">
+            <div class="empleado-card-top">
+              <div class="empleado-avatar-lg" style="background:var(--teal)">MR</div>
+              <div><div class="empleado-name">María Rodríguez</div><div class="empleado-role">Supervisora Senior</div><span class="badge badge-teal" style="margin-top:4px;">Activo</span></div>
+            </div>
+            <div class="empleado-stats">
+              <div class="emp-stat"><div class="emp-stat-val">12</div><div class="emp-stat-lbl">Clientes</div></div>
+              <div class="emp-stat"><div class="emp-stat-val">98%</div><div class="emp-stat-lbl">Asist.</div></div>
+              <div class="emp-stat"><div class="emp-stat-val">3 años</div><div class="emp-stat-lbl">Antigüedad</div></div>
+            </div>
+            <div class="empleado-card-actions">
+              <button class="btn-sm btn-sm-teal" onclick="openModal('modal-empleado-ver')">Ver Perfil</button>
+              <button class="btn-sm" onclick="openModal('modal-empleado')">Editar</button>
+            </div>
+          </div>
+          <div class="empleado-card">
+            <div class="empleado-card-top">
+              <div class="empleado-avatar-lg" style="background:#7C6FCD">JP</div>
+              <div><div class="empleado-name">Juan Pérez</div><div class="empleado-role">Operador Limpieza</div><span class="badge badge-teal" style="margin-top:4px;">Activo</span></div>
+            </div>
+            <div class="empleado-stats">
+              <div class="emp-stat"><div class="emp-stat-val">7</div><div class="emp-stat-lbl">Clientes</div></div>
+              <div class="emp-stat"><div class="emp-stat-val">94%</div><div class="emp-stat-lbl">Asist.</div></div>
+              <div class="emp-stat"><div class="emp-stat-val">1.5 años</div><div class="emp-stat-lbl">Antigüedad</div></div>
+            </div>
+            <div class="empleado-card-actions">
+              <button class="btn-sm btn-sm-teal" onclick="openModal('modal-empleado-ver')">Ver Perfil</button>
+              <button class="btn-sm" onclick="openModal('modal-empleado')">Editar</button>
+            </div>
+          </div>
+          <div class="empleado-card">
+            <div class="empleado-card-top">
+              <div class="empleado-avatar-lg" style="background:var(--orange)">LS</div>
+              <div><div class="empleado-name">Laura Santos</div><div class="empleado-role">Especialista Plagas</div><span class="badge badge-teal" style="margin-top:4px;">Activo</span></div>
+            </div>
+            <div class="empleado-stats">
+              <div class="emp-stat"><div class="emp-stat-val">5</div><div class="emp-stat-lbl">Clientes</div></div>
+              <div class="emp-stat"><div class="emp-stat-val">100%</div><div class="emp-stat-lbl">Asist.</div></div>
+              <div class="emp-stat"><div class="emp-stat-val">2 años</div><div class="emp-stat-lbl">Antigüedad</div></div>
+            </div>
+            <div class="empleado-card-actions">
+              <button class="btn-sm btn-sm-teal" onclick="openModal('modal-empleado-ver')">Ver Perfil</button>
+              <button class="btn-sm" onclick="openModal('modal-empleado')">Editar</button>
+            </div>
+          </div>
+          <div class="empleado-card">
+            <div class="empleado-card-top">
+              <div class="empleado-avatar-lg" style="background:var(--red)">CR</div>
+              <div><div class="empleado-name">Carlos Ramírez</div><div class="empleado-role">Operador Limpieza</div><span class="badge badge-red" style="margin-top:4px;">Inactivo</span></div>
+            </div>
+            <div class="empleado-stats">
+              <div class="emp-stat"><div class="emp-stat-val">0</div><div class="emp-stat-lbl">Clientes</div></div>
+              <div class="emp-stat"><div class="emp-stat-val">72%</div><div class="emp-stat-lbl">Asist.</div></div>
+              <div class="emp-stat"><div class="emp-stat-val">8 meses</div><div class="emp-stat-lbl">Antigüedad</div></div>
+            </div>
+            <div class="empleado-card-actions">
+              <button class="btn-sm btn-sm-teal" onclick="openModal('modal-empleado-ver')">Ver Perfil</button>
+              <button class="btn-sm btn-sm-green" onclick="showToast('Empleado reactivado')">Reactivar</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── RECLUTAMIENTO ──────────────────────────────────────── -->
+      <div id="panel-reclutamiento" class="page-panel">
+        <div class="page-header">
+          <div><div class="page-title">Reclutamiento</div><div class="page-sub">Candidatos en proceso</div></div>
+          <button class="btn-primary" style="width:auto;padding:10px 20px;margin:0;font-size:13px;" onclick="openModal('modal-candidato')">+ Candidato</button>
+        </div>
+        <div class="ticket-tabs">
+          <button class="ticket-tab active" onclick="setTicketTab(this)">Todos (8)</button>
+          <button class="ticket-tab" onclick="setTicketTab(this)">Aplicación (3)</button>
+          <button class="ticket-tab" onclick="setTicketTab(this)">Entrevista (3)</button>
+          <button class="ticket-tab" onclick="setTicketTab(this)">Oferta (2)</button>
+        </div>
+        <div class="card">
+          <div class="candidato-item" onclick="openModal('modal-candidato-ver')">
+            <div class="candidato-avatar" style="background:var(--teal)">AS</div>
+            <div><div class="candidato-name">Ana Suárez</div><div class="candidato-sub">Operadora Limpieza · Aplicación recibida 9 Mar</div></div>
+            <div class="candidato-actions"><span class="badge badge-teal">Aplicación</span><button class="btn-sm btn-sm-teal" onclick="event.stopPropagation();openModal('modal-candidato-ver')">Revisar</button></div>
+          </div>
+          <div class="candidato-item" onclick="openModal('modal-candidato-ver')">
+            <div class="candidato-avatar" style="background:#7C6FCD">RG</div>
+            <div><div class="candidato-name">Roberto García</div><div class="candidato-sub">Supervisor · Entrevista programada 12 Mar</div></div>
+            <div class="candidato-actions"><span class="badge badge-purple">Entrevista</span><button class="btn-sm btn-sm-teal" onclick="event.stopPropagation();openModal('modal-candidato-ver')">Revisar</button></div>
+          </div>
+          <div class="candidato-item" onclick="openModal('modal-candidato-ver')">
+            <div class="candidato-avatar" style="background:var(--orange)">ML</div>
+            <div><div class="candidato-name">María López</div><div class="candidato-sub">Especialista Plagas · Oferta enviada</div></div>
+            <div class="candidato-actions"><span class="badge badge-orange">Oferta</span><button class="btn-sm btn-sm-green" onclick="event.stopPropagation();showToast('Oferta aceptada — bienvenido!')">Contratar</button></div>
+          </div>
+          <div class="candidato-item" onclick="openModal('modal-candidato-ver')">
+            <div class="candidato-avatar" style="background:var(--navy)">JM</div>
+            <div><div class="candidato-name">José Martínez</div><div class="candidato-sub">Operador Limpieza · Aplicación 7 Mar</div></div>
+            <div class="candidato-actions"><span class="badge badge-teal">Aplicación</span><button class="btn-sm btn-sm-teal" onclick="event.stopPropagation();openModal('modal-candidato-ver')">Revisar</button></div>
+          </div>
+          <div class="candidato-item" onclick="openModal('modal-candidato-ver')">
+            <div class="candidato-avatar" style="background:var(--red)">KD</div>
+            <div><div class="candidato-name">Karla Díaz</div><div class="candidato-sub">Operadora Limpieza · Entrevista programada 13 Mar</div></div>
+            <div class="candidato-actions"><span class="badge badge-purple">Entrevista</span><button class="btn-sm btn-sm-teal" onclick="event.stopPropagation();openModal('modal-candidato-ver')">Revisar</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── ALMACÉN ────────────────────────────────────────────── -->
+      <div id="panel-almacen" class="page-panel">
+        <div class="page-header">
+          <div><div class="page-title">Almacén</div><div class="page-sub">Inventario de productos e insumos</div></div>
+          <div class="page-actions">
+            <button class="btn-sm" onclick="openModal('modal-producto')">+ Producto</button>
+            <button class="btn-sm btn-sm-teal" onclick="openModal('modal-solicitud-almacen')">Solicitar</button>
+          </div>
+        </div>
+        <div class="kpi-grid" style="grid-template-columns:repeat(3,1fr);">
+          <div class="kpi-card"><div class="kpi-value">48</div><div class="kpi-label">Productos en stock</div></div>
+          <div class="kpi-card"><div class="kpi-value" style="color:var(--red)">5</div><div class="kpi-label">Stock bajo</div></div>
+          <div class="kpi-card"><div class="kpi-value" style="color:var(--orange)">3</div><div class="kpi-label">Solicitudes pendientes</div></div>
+        </div>
+        <div class="search-row">
+          <div class="search-input-wrap"><svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg><input type="text" placeholder="Buscar producto..."></div>
+          <div class="chips-row">
+            <div class="chip active" onclick="setChip(this,'all-prod')">Todos</div>
+            <div class="chip" onclick="setChip(this,'limpieza')">Limpieza</div>
+            <div class="chip" onclick="setChip(this,'quimica')">Química</div>
+            <div class="chip" onclick="setChip(this,'equipos')">Equipos</div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Inventario</span><button class="card-link" onclick="showToast('Exportando inventario...')">Exportar</button></div>
+          <div class="producto-row">
+            <div class="producto-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><path d="M3 3h18v4H3z"/><path d="M3 7v14h18V7"/><path d="M9 11h6"/></svg></div>
+            <div><div class="producto-name">Desinfectante Multi-sup.</div><div class="producto-cat">Química</div></div>
+            <div class="producto-stock"><div class="producto-cantidad">120</div><div class="producto-unidad">litros</div></div>
+            <button class="btn-sm" style="margin-left:12px;" onclick="openModal('modal-producto')">Ajustar</button>
+          </div>
+          <div class="producto-row">
+            <div class="producto-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 3"/></svg></div>
+            <div><div class="producto-name">Franelas Microfibra</div><div class="producto-cat">Limpieza</div></div>
+            <div class="producto-stock"><div class="producto-cantidad">85</div><div class="producto-unidad">unidades</div></div>
+            <button class="btn-sm" style="margin-left:12px;" onclick="openModal('modal-producto')">Ajustar</button>
+          </div>
+          <div class="producto-row stock-low">
+            <div class="producto-icon" style="background:#FFEDEE;"><svg width="20" height="20" fill="none" stroke="var(--red)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            <div><div class="producto-name">Guantes Nitrilo M</div><div class="producto-cat">Protección</div></div>
+            <div class="producto-stock"><div class="producto-cantidad">8</div><div class="producto-unidad">cajas</div></div>
+            <button class="btn-sm btn-sm-red" style="margin-left:12px;" onclick="openModal('modal-solicitud-almacen')">Solicitar</button>
+          </div>
+          <div class="producto-row stock-low">
+            <div class="producto-icon" style="background:#FFEDEE;"><svg width="20" height="20" fill="none" stroke="var(--red)" stroke-width="1.5" viewBox="0 0 24 24"><path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg></div>
+            <div><div class="producto-name">Bolsas de basura 100L</div><div class="producto-cat">Insumos</div></div>
+            <div class="producto-stock"><div class="producto-cantidad">12</div><div class="producto-unidad">paquetes</div></div>
+            <button class="btn-sm btn-sm-red" style="margin-left:12px;" onclick="openModal('modal-solicitud-almacen')">Solicitar</button>
+          </div>
+          <div class="producto-row">
+            <div class="producto-icon"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></div>
+            <div><div class="producto-name">Aspiradora Industrial</div><div class="producto-cat">Equipos</div></div>
+            <div class="producto-stock"><div class="producto-cantidad">4</div><div class="producto-unidad">unidades</div></div>
+            <button class="btn-sm" style="margin-left:12px;" onclick="openModal('modal-producto')">Ajustar</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── REPORTES ───────────────────────────────────────────── -->
+      <div id="panel-reportes" class="page-panel">
+        <div class="page-header">
+          <div><div class="page-title">Reportes</div><div class="page-sub">Resumen operativo — Marzo 2026</div></div>
+          <div class="page-actions">
+            <select class="form-input" style="width:auto;padding:8px 14px;font-size:13px;" onchange="">
+              <option>Marzo 2026</option><option>Febrero 2026</option><option>Enero 2026</option>
+            </select>
+            <button class="btn-sm btn-sm-teal" onclick="showToast('Exportando reporte PDF...')">Exportar PDF</button>
+          </div>
+        </div>
+        <div class="reporte-grid">
+          <div class="reporte-kpi"><div class="reporte-kpi-val">24</div><div class="reporte-kpi-lbl">Clientes Activos</div><div class="reporte-kpi-trend trend-up">↑ +2 vs mes anterior</div></div>
+          <div class="reporte-kpi"><div class="reporte-kpi-val">186</div><div class="reporte-kpi-lbl">Compromisos ejecutados</div><div class="reporte-kpi-trend trend-up">↑ +14%</div></div>
+          <div class="reporte-kpi"><div class="reporte-kpi-val">97%</div><div class="reporte-kpi-lbl">Cumplimiento</div><div class="reporte-kpi-trend trend-up">↑ +3%</div></div>
+          <div class="reporte-kpi"><div class="reporte-kpi-val" style="color:var(--red)">6</div><div class="reporte-kpi-lbl">Tickets Abiertos</div><div class="reporte-kpi-trend trend-down">↓ -4 vs mes anterior</div></div>
+        </div>
+        <div class="card" style="margin-bottom:14px;">
+          <div class="card-header"><span class="card-title">Compromisos por zona</span></div>
+          <div class="bar-chart">
+            <div class="bar-row"><span class="bar-label">Zona Colonial</span><div class="bar-track"><div class="bar-fill" style="width:85%"></div></div><span class="bar-value">42</span></div>
+            <div class="bar-row"><span class="bar-label">Piantini</span><div class="bar-track"><div class="bar-fill" style="width:72%"></div></div><span class="bar-value">36</span></div>
+            <div class="bar-row"><span class="bar-label">Arroyo Hondo</span><div class="bar-track"><div class="bar-fill" style="width:62%"></div></div><span class="bar-value">31</span></div>
+            <div class="bar-row"><span class="bar-label">Bella Vista</span><div class="bar-track"><div class="bar-fill" style="width:48%"></div></div><span class="bar-value">24</span></div>
+            <div class="bar-row"><span class="bar-label">Naco</span><div class="bar-track"><div class="bar-fill" style="width:40%"></div></div><span class="bar-value">20</span></div>
+            <div class="bar-row"><span class="bar-label">Santiago</span><div class="bar-track"><div class="bar-fill" style="width:27%"></div></div><span class="bar-value">14</span></div>
+            <div class="bar-row"><span class="bar-label">Otros</span><div class="bar-track"><div class="bar-fill" style="width:20%"></div></div><span class="bar-value">19</span></div>
+          </div>
+        </div>
+        <div class="card">
+          <div class="card-header"><span class="card-title">Tickets por tipo</span></div>
+          <div class="bar-chart">
+            <div class="bar-row"><span class="bar-label">Cliente</span><div class="bar-track"><div class="bar-fill" style="width:55%;background:var(--red)"></div></div><span class="bar-value">11</span></div>
+            <div class="bar-row"><span class="bar-label">Personal</span><div class="bar-track"><div class="bar-fill" style="width:30%;background:var(--orange)"></div></div><span class="bar-value">6</span></div>
+            <div class="bar-row"><span class="bar-label">Productos</span><div class="bar-track"><div class="bar-fill" style="width:15%;background:var(--purple)"></div></div><span class="bar-value">3</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TICKETS: CLIENTE ───────────────────────────────────── -->
+      <div id="panel-t-cliente" class="page-panel">
+        <div class="page-header">
+          <div><div class="page-title">Solicitudes de Cliente</div><div class="page-sub">3 tickets abiertos</div></div>
+          <button class="btn-primary" style="width:auto;padding:10px 20px;margin:0;font-size:13px;" onclick="openModal('modal-ticket')">+ Ticket</button>
+        </div>
+        <div class="ticket-tabs">
+          <button class="ticket-tab active" onclick="setTicketTab(this)">Todos (11)</button>
+          <button class="ticket-tab" onclick="setTicketTab(this)">Abiertos (3)</button>
+          <button class="ticket-tab" onclick="setTicketTab(this)">En Revisión (5)</button>
+          <button class="ticket-tab" onclick="setTicketTab(this)">Cerrados (3)</button>
+        </div>
+        <div class="card">
+          <div class="ticket-item" onclick="openModal('modal-ticket-ver')">
+            <div class="ticket-priority-dot priority-high"></div>
+            <div style="flex:1">
+              <div class="ticket-title">Equipo de limpieza no se presentó</div>
+              <div class="ticket-meta">Banco Central · Abierto hace 2 días</div>
+              <div class="ticket-badges"><span class="badge badge-red">Alta</span><span class="badge badge-navy">Banco Central</span></div>
+            </div>
+            <div class="ticket-actions"><button class="btn-sm btn-sm-teal" onclick="event.stopPropagation();openModal('modal-ticket-ver')">Atender</button></div>
+          </div>
+          <div class="ticket-item" onclick="openModal('modal-ticket-ver')">
+            <div class="ticket-priority-dot priority-mid"></div>
+            <div style="flex:1">
+              <div class="ticket-title">Cambio de horario solicitado</div>
+              <div class="ticket-meta">Embajada Americana · Abierto hace 1 día</div>
+              <div class="ticket-badges"><span class="badge badge-orange">Media</span><span class="badge badge-navy">Embajada Americana</span></div>
+            </div>
+            <div class="ticket-actions"><button class="btn-sm btn-sm-teal" onclick="event.stopPropagation();openModal('modal-ticket-ver')">Atender</button></div>
+          </div>
+          <div class="ticket-item" onclick="openModal('modal-ticket-ver')">
+            <div class="ticket-priority-dot priority-low"></div>
+            <div style="flex:1">
+              <div class="ticket-title">Solicitud de cotización adicional</div>
+              <div class="ticket-meta">Plaza HM · Abierto hace 3 días</div>
+              <div class="ticket-badges"><span class="badge badge-green">Baja</span><span class="badge badge-navy">Plaza HM</span></div>
+            </div>
+            <div class="ticket-actions"><button class="btn-sm" onclick="event.stopPropagation();openModal('modal-ticket-ver')">Ver</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TICKETS: PERSONAL ──────────────────────────────────── -->
+      <div id="panel-t-personal" class="page-panel">
+        <div class="page-header">
+          <div><div class="page-title">Solicitudes de Personal</div><div class="page-sub">2 tickets abiertos</div></div>
+          <button class="btn-primary" style="width:auto;padding:10px 20px;margin:0;font-size:13px;" onclick="openModal('modal-ticket')">+ Ticket</button>
+        </div>
+        <div class="ticket-tabs">
+          <button class="ticket-tab active" onclick="setTicketTab(this)">Todos (6)</button>
+          <button class="ticket-tab" onclick="setTicketTab(this)">Abiertos (2)</button>
+          <button class="ticket-tab" onclick="setTicketTab(this)">En Revisión (3)</button>
+          <button class="ticket-tab" onclick="setTicketTab(this)">Cerrados (1)</button>
+        </div>
+        <div class="card">
+          <div class="ticket-item" onclick="openModal('modal-ticket-ver')">
+            <div class="ticket-priority-dot priority-high"></div>
+            <div style="flex:1">
+              <div class="ticket-title">Ausencia no justificada — Juan Pérez</div>
+              <div class="ticket-meta">Recursos Humanos · Abierto hoy</div>
+              <div class="ticket-badges"><span class="badge badge-red">Alta</span><span class="badge badge-navy">RRHH</span></div>
+            </div>
+            <div class="ticket-actions"><button class="btn-sm btn-sm-teal" onclick="event.stopPropagation();openModal('modal-ticket-ver')">Atender</button></div>
+          </div>
+          <div class="ticket-item" onclick="openModal('modal-ticket-ver')">
+            <div class="ticket-priority-dot priority-mid"></div>
+            <div style="flex:1">
+              <div class="ticket-title">Solicitud de vacaciones — Laura Santos</div>
+              <div class="ticket-meta">Recursos Humanos · Abierto hace 2 días</div>
+              <div class="ticket-badges"><span class="badge badge-orange">Media</span><span class="badge badge-navy">RRHH</span></div>
+            </div>
+            <div class="ticket-actions"><div style="display:flex;gap:6px;"><button class="btn-sm btn-sm-green" onclick="event.stopPropagation();showToast('Vacaciones aprobadas')">Aprobar</button><button class="btn-sm btn-sm-red" onclick="event.stopPropagation();showToast('Solicitud rechazada')">Rechazar</button></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── TICKETS: PRODUCTOS ─────────────────────────────────── -->
+      <div id="panel-t-productos" class="page-panel">
+        <div class="page-header">
+          <div><div class="page-title">Solicitudes de Productos</div><div class="page-sub">1 solicitud pendiente</div></div>
+          <button class="btn-primary" style="width:auto;padding:10px 20px;margin:0;font-size:13px;" onclick="openModal('modal-solicitud-almacen')">+ Solicitud</button>
+        </div>
+        <div class="card">
+          <div class="ticket-item" onclick="openModal('modal-ticket-ver')">
+            <div class="ticket-priority-dot priority-mid"></div>
+            <div style="flex:1">
+              <div class="ticket-title">Reposición de guantes nitrilo y bolsas</div>
+              <div class="ticket-meta">Almacén · Solicitado hoy · 3 productos</div>
+              <div class="ticket-badges"><span class="badge badge-orange">Pendiente</span><span class="badge badge-navy">Almacén</span></div>
+            </div>
+            <div class="ticket-actions"><div style="display:flex;gap:6px;"><button class="btn-sm btn-sm-green" onclick="event.stopPropagation();showToast('Solicitud aprobada')">Aprobar</button><button class="btn-sm btn-sm-red" onclick="event.stopPropagation();showToast('Solicitud rechazada')">Rechazar</button></div></div>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Mobile bottom navigation -->
+  <nav class="mobile-bottom-nav">
+    <button class="bottom-nav-item active" onclick="showPanel('dashboard',this);mobileNav(this)">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></svg>
+      Home
+    </button>
+    <button class="bottom-nav-item" onclick="showPanel('clientes',this);mobileNav(this)">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
+      Clientes
+    </button>
+    <button class="bottom-nav-item" onclick="showPanel('t-cliente',this);mobileNav(this)">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      Tickets
+    </button>
+    <button class="bottom-nav-item" onclick="showPanel('empleados',this);mobileNav(this)">
+      <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      Equipo
+    </button>
+  </nav>
+</div>
+
+<!-- ════════════════════════ MODALS ════════════════════════ -->
+
+<!-- Nuevo Cliente -->
+<div class="modal-backdrop" id="modal-nuevo-cliente">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Nuevo Cliente</span><button class="modal-close" onclick="closeModal('modal-nuevo-cliente')"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Nombre *</label><input class="form-input" type="text" placeholder="Nombre de la empresa"></div>
+      <div class="modal-row">
+        <div class="form-group"><label class="form-label">RNC</label><input class="form-input" type="text" placeholder="0-00-00000-0"></div>
+        <div class="form-group"><label class="form-label">Estado</label><select class="form-input"><option>Activo</option><option>Pendiente Arranque</option><option>Inactivo</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Dirección</label><input class="form-input" type="text" placeholder="Dirección completa"></div>
+      <div class="modal-row">
+        <div class="form-group"><label class="form-label">Zona</label><input class="form-input" type="text" placeholder="Zona"></div>
+        <div class="form-group"><label class="form-label">Teléfono</label><input class="form-input" type="tel" placeholder="809-000-0000"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Contacto Principal</label><input class="form-input" type="text" placeholder="Nombre del contacto"></div>
+      <div class="form-group"><label class="form-label">Email</label><input class="form-input" type="email" placeholder="email@empresa.com"></div>
+    </div>
+    <div class="modal-footer"><button class="btn-outline" onclick="closeModal('modal-nuevo-cliente')">Cancelar</button><button class="btn-save" onclick="closeModal('modal-nuevo-cliente');showToast('Cliente creado exitosamente')">Guardar</button></div>
+  </div>
+</div>
+
+<!-- Editar Cliente -->
+<div class="modal-backdrop" id="modal-editar-cliente">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Editar Cliente</span><button class="modal-close" onclick="closeModal('modal-editar-cliente')"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Nombre</label><input class="form-input" type="text" value="Banco Central"></div>
+      <div class="modal-row">
+        <div class="form-group"><label class="form-label">RNC</label><input class="form-input" value="4-01-01234-5"></div>
+        <div class="form-group"><label class="form-label">Estado</label><select class="form-input"><option selected>Activo</option><option>Pendiente Arranque</option><option>Inactivo</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Dirección</label><input class="form-input" value="Av. Pedro Henríquez Ureña 452"></div>
+      <div class="modal-row">
+        <div class="form-group"><label class="form-label">Zona</label><input class="form-input" value="Zona Colonial"></div>
+        <div class="form-group"><label class="form-label">Teléfono</label><input class="form-input" value="809-221-9111"></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn-outline" onclick="closeModal('modal-editar-cliente')">Cancelar</button><button class="btn-save" onclick="closeModal('modal-editar-cliente');showToast('Cambios guardados')">Guardar</button></div>
+  </div>
+</div>
+
+<!-- Nuevo Compromiso -->
+<div class="modal-backdrop" id="modal-compromiso">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Nuevo Compromiso</span><button class="modal-close" onclick="closeModal('modal-compromiso')"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Cliente *</label><select class="form-input"><option value="">Seleccionar cliente...</option><option>Banco Central</option><option>Embajada Americana</option><option>Ikea Santo Domingo</option><option>Plaza HM</option></select></div>
+      <div class="form-group"><label class="form-label">Servicio</label><select class="form-input"><option>Limpieza General</option><option>Lavado Alfombras</option><option>Control de Plagas</option><option>Limpieza de Cristales</option><option>Limpieza Profunda</option></select></div>
+      <div class="modal-row">
+        <div class="form-group"><label class="form-label">Fecha</label><input class="form-input" type="date"></div>
+        <div class="form-group"><label class="form-label">Hora</label><input class="form-input" type="time"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Empleado/Equipo</label><select class="form-input"><option>Equipo A</option><option>Equipo B</option><option>María Rodríguez</option><option>Juan Pérez</option></select></div>
+      <div class="form-group"><label class="form-label">Notas</label><textarea class="form-input" placeholder="Instrucciones especiales..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn-outline" onclick="closeModal('modal-compromiso')">Cancelar</button><button class="btn-save" onclick="closeModal('modal-compromiso');showToast('Compromiso creado')">Guardar</button></div>
+  </div>
+</div>
+
+<!-- Ver Compromiso -->
+<div class="modal-backdrop" id="modal-compromiso-ver">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Detalle de Compromiso</span><button class="modal-close" onclick="closeModal('modal-compromiso-ver')"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <div style="display:flex;gap:12px;align-items:center;margin-bottom:20px;">
+        <div class="cliente-avatar" style="width:48px;height:48px;font-size:16px;">BC</div>
+        <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:18px;color:var(--navy)">Banco Central</div><div style="font-size:13px;color:var(--muted)">Lavado de Alfombras</div></div>
+      </div>
+      <div class="info-grid" style="margin-bottom:0">
+        <div class="info-item"><div class="info-label">Fecha</div><div class="info-value">Mié 11 Mar 2026</div></div>
+        <div class="info-item"><div class="info-label">Hora</div><div class="info-value">09:00 AM</div></div>
+        <div class="info-item"><div class="info-label">Empleado</div><div class="info-value">Carlos Reyes</div></div>
+        <div class="info-item"><div class="info-label">Estado</div><div class="info-value"><span class="badge badge-teal">Confirmado</span></div></div>
+        <div class="info-item"><div class="info-label">Zona</div><div class="info-value">Zona Colonial</div></div>
+        <div class="info-item"><div class="info-label">Tipo</div><div class="info-value">Mensual</div></div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-outline" onclick="closeModal('modal-compromiso-ver')">Cerrar</button>
+      <button class="btn-sm btn-sm-teal" onclick="closeModal('modal-compromiso-ver');openModal('modal-compromiso')" style="padding:10px 20px;">Editar</button>
+      <button class="btn-save" onclick="closeModal('modal-compromiso-ver');showToast('Compromiso marcado como completado')">Completar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Nuevo Ticket -->
+<div class="modal-backdrop" id="modal-ticket">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Nuevo Ticket</span><button class="modal-close" onclick="closeModal('modal-ticket')"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Tipo *</label><select class="form-input"><option>Solicitud Cliente</option><option>Solicitud Personal</option><option>Solicitud Productos</option></select></div>
+      <div class="form-group"><label class="form-label">Título *</label><input class="form-input" type="text" placeholder="Descripción breve del problema"></div>
+      <div class="modal-row">
+        <div class="form-group"><label class="form-label">Prioridad</label><select class="form-input"><option>Alta</option><option selected>Media</option><option>Baja</option></select></div>
+        <div class="form-group"><label class="form-label">Asignado a</label><select class="form-input"><option>Sin asignar</option><option>María Rodríguez</option><option>Cynthia Aponte</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Cliente (si aplica)</label><select class="form-input"><option value="">N/A</option><option>Banco Central</option><option>Embajada Americana</option><option>Ikea Santo Domingo</option></select></div>
+      <div class="form-group"><label class="form-label">Descripción</label><textarea class="form-input" placeholder="Detalle del problema..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn-outline" onclick="closeModal('modal-ticket')">Cancelar</button><button class="btn-save" onclick="closeModal('modal-ticket');showToast('Ticket creado exitosamente')">Crear Ticket</button></div>
+  </div>
+</div>
+
+<!-- Ver Ticket -->
+<div class="modal-backdrop" id="modal-ticket-ver">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Detalle de Ticket</span><button class="modal-close" onclick="closeModal('modal-ticket-ver')"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <div class="ticket-badges" style="margin-bottom:12px;"><span class="badge badge-red">Alta Prioridad</span><span class="badge badge-red">Abierto</span><span class="badge badge-navy">Banco Central</span></div>
+      <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:18px;color:var(--navy);margin-bottom:8px;">Equipo de limpieza no se presentó</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:16px;">Abierto hace 2 días · Solicitado por: María García</div>
+      <div style="font-size:14px;color:var(--text);line-height:1.7;margin-bottom:16px;">El equipo de limpieza asignado no llegó en la fecha acordada (Lunes 9 Mar) sin previo aviso. Se requiere respuesta urgente y reagendamiento.</div>
+      <div class="form-group"><label class="form-label">Cambiar Estado</label><select class="form-input"><option>Abierto</option><option>En Revisión</option><option>Resuelto</option><option>Cerrado</option></select></div>
+      <div class="form-group"><label class="form-label">Respuesta interna</label><textarea class="form-input" placeholder="Agregar nota de seguimiento..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn-outline" onclick="closeModal('modal-ticket-ver')">Cerrar</button><button class="btn-save" onclick="closeModal('modal-ticket-ver');showToast('Ticket actualizado')">Actualizar</button></div>
+  </div>
+</div>
+
+<!-- Nuevo Empleado -->
+<div class="modal-backdrop" id="modal-empleado">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Datos del Empleado</span><button class="modal-close" onclick="closeModal('modal-empleado')"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <div class="modal-row">
+        <div class="form-group"><label class="form-label">Nombre *</label><input class="form-input" type="text" placeholder="Nombre"></div>
+        <div class="form-group"><label class="form-label">Apellido *</label><input class="form-input" type="text" placeholder="Apellido"></div>
+      </div>
+      <div class="modal-row">
+        <div class="form-group"><label class="form-label">Cédula</label><input class="form-input" type="text" placeholder="000-0000000-0"></div>
+        <div class="form-group"><label class="form-label">Teléfono</label><input class="form-input" type="tel" placeholder="809-000-0000"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Cargo</label><select class="form-input"><option>Operador Limpieza</option><option>Supervisor</option><option>Especialista Plagas</option><option>Conductor</option></select></div>
+      <div class="modal-row">
+        <div class="form-group"><label class="form-label">Fecha Inicio</label><input class="form-input" type="date"></div>
+        <div class="form-group"><label class="form-label">Estado</label><select class="form-input"><option>Activo</option><option>Inactivo</option></select></div>
+      </div>
+      <div class="form-group"><label class="form-label">Zona asignada</label><input class="form-input" type="text" placeholder="Zona o cliente principal"></div>
+    </div>
+    <div class="modal-footer"><button class="btn-outline" onclick="closeModal('modal-empleado')">Cancelar</button><button class="btn-save" onclick="closeModal('modal-empleado');showToast('Empleado guardado')">Guardar</button></div>
+  </div>
+</div>
+
+<!-- Ver Empleado -->
+<div class="modal-backdrop" id="modal-empleado-ver">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Perfil del Empleado</span><button class="modal-close" onclick="closeModal('modal-empleado-ver')"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <div style="display:flex;gap:14px;align-items:center;margin-bottom:20px;">
+        <div class="empleado-avatar-lg" style="background:var(--teal);width:56px;height:56px;font-size:20px;">MR</div>
+        <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:18px;color:var(--navy)">María Rodríguez</div><div style="font-size:13px;color:var(--muted)">Supervisora Senior · Activa</div></div>
+      </div>
+      <div class="info-grid" style="margin-bottom:16px;">
+        <div class="info-item"><div class="info-label">Cédula</div><div class="info-value">001-1234567-8</div></div>
+        <div class="info-item"><div class="info-label">Teléfono</div><div class="info-value">849-256-7890</div></div>
+        <div class="info-item"><div class="info-label">Antigüedad</div><div class="info-value">3 años</div></div>
+        <div class="info-item"><div class="info-label">Asistencia</div><div class="info-value" style="color:var(--green)">98%</div></div>
+        <div class="info-item"><div class="info-label">Clientes</div><div class="info-value">12 asignados</div></div>
+        <div class="info-item"><div class="info-label">Zona</div><div class="info-value">Zona Colonial</div></div>
+      </div>
+    </div>
+    <div class="modal-footer"><button class="btn-outline" onclick="closeModal('modal-empleado-ver')">Cerrar</button><button class="btn-save" onclick="closeModal('modal-empleado-ver');openModal('modal-empleado')">Editar</button></div>
+  </div>
+</div>
+
+<!-- Nuevo Prospecto -->
+<div class="modal-backdrop" id="modal-prospecto">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Nuevo Prospecto</span><button class="modal-close" onclick="closeModal('modal-prospecto')"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Empresa *</label><input class="form-input" type="text" placeholder="Nombre de la empresa"></div>
+      <div class="modal-row">
+        <div class="form-group"><label class="form-label">Etapa</label><select class="form-input"><option>Contacto Inicial</option><option>Cotización Enviada</option><option>Negociación</option><option>Cierre</option></select></div>
+        <div class="form-group"><label class="form-label">Valor estimado</label><input class="form-input" type="text" placeholder="RD$ 0/mes"></div>
+      </div>
+      <div class="form-group"><label class="form-label">Servicio de interés</label><select class="form-input"><option>Limpieza General</option><option>Limpieza Profunda</option><option>Control de Plagas</option><option>Limpieza Industrial</option><option>Múltiples servicios</option></select></div>
+      <div class="form-group"><label class="form-label">Contacto</label><input class="form-input" type="text" placeholder="Nombre del contacto"></div>
+      <div class="form-group"><label class="form-label">Próximo paso</label><textarea class="form-input" placeholder="¿Qué sigue?"></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn-outline" onclick="closeModal('modal-prospecto')">Cancelar</button><button class="btn-save" onclick="closeModal('modal-prospecto');showToast('Prospecto agregado al pipeline')">Agregar</button></div>
+  </div>
+</div>
+
+<!-- Ver Prospecto -->
+<div class="modal-backdrop" id="modal-prospecto-ver">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Detalle del Prospecto</span><button class="modal-close" onclick="closeModal('modal-prospecto-ver')"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:20px;color:var(--navy);margin-bottom:6px;">Hotel V Centenario</div>
+      <div style="font-size:13px;color:var(--muted);margin-bottom:16px;">Limpieza habitaciones</div>
+      <div class="info-grid" style="margin-bottom:16px;">
+        <div class="info-item"><div class="info-label">Etapa</div><div class="info-value"><span class="badge badge-purple">Negociación</span></div></div>
+        <div class="info-item"><div class="info-label">Valor</div><div class="info-value" style="color:var(--teal-dk);font-weight:800;">RD$180,000/mes</div></div>
+        <div class="info-item"><div class="info-label">Contacto</div><div class="info-value">Roberto Méndez</div></div>
+        <div class="info-item"><div class="info-label">Fecha</div><div class="info-value">28 Feb 2026</div></div>
+      </div>
+      <div class="form-group"><label class="form-label">Mover a etapa</label><select class="form-input"><option>Contacto Inicial</option><option>Cotización Enviada</option><option selected>Negociación</option><option>Cierre</option></select></div>
+    </div>
+    <div class="modal-footer"><button class="btn-outline" onclick="closeModal('modal-prospecto-ver')">Cancelar</button><button class="btn-save" onclick="closeModal('modal-prospecto-ver');showToast('Etapa actualizada')">Actualizar</button></div>
+  </div>
+</div>
+
+<!-- Candidato -->
+<div class="modal-backdrop" id="modal-candidato">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Nuevo Candidato</span><button class="modal-close" onclick="closeModal('modal-candidato')"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <div class="modal-row"><div class="form-group"><label class="form-label">Nombre *</label><input class="form-input" type="text" placeholder="Nombre"></div><div class="form-group"><label class="form-label">Apellido *</label><input class="form-input" type="text" placeholder="Apellido"></div></div>
+      <div class="form-group"><label class="form-label">Cargo al que aplica</label><select class="form-input"><option>Operador Limpieza</option><option>Supervisor</option><option>Especialista Plagas</option></select></div>
+      <div class="modal-row"><div class="form-group"><label class="form-label">Teléfono</label><input class="form-input" type="tel" placeholder="809-000-0000"></div><div class="form-group"><label class="form-label">Etapa</label><select class="form-input"><option>Aplicación</option><option>Entrevista</option><option>Oferta</option></select></div></div>
+      <div class="form-group"><label class="form-label">Notas</label><textarea class="form-input" placeholder="Notas del candidato..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn-outline" onclick="closeModal('modal-candidato')">Cancelar</button><button class="btn-save" onclick="closeModal('modal-candidato');showToast('Candidato registrado')">Guardar</button></div>
+  </div>
+</div>
+
+<!-- Ver Candidato -->
+<div class="modal-backdrop" id="modal-candidato-ver">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Perfil del Candidato</span><button class="modal-close" onclick="closeModal('modal-candidato-ver')"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <div style="display:flex;gap:14px;align-items:center;margin-bottom:20px;">
+        <div class="empleado-avatar-lg" style="background:var(--teal);width:52px;height:52px;">RG</div>
+        <div><div style="font-family:'Nunito',sans-serif;font-weight:800;font-size:18px;color:var(--navy)">Roberto García</div><div style="font-size:13px;color:var(--muted)">Aplica para: Supervisor</div><span class="badge badge-purple" style="margin-top:4px;">En Entrevista</span></div>
+      </div>
+      <div class="info-grid" style="margin-bottom:16px;">
+        <div class="info-item"><div class="info-label">Teléfono</div><div class="info-value">849-555-1234</div></div>
+        <div class="info-item"><div class="info-label">Fecha entrevista</div><div class="info-value">12 Mar 2026</div></div>
+        <div class="info-item"><div class="info-label">Exp. previa</div><div class="info-value">2 años limpieza</div></div>
+      </div>
+      <div class="form-group"><label class="form-label">Cambiar etapa</label><select class="form-input"><option>Aplicación</option><option selected>Entrevista</option><option>Oferta</option><option>Rechazado</option></select></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn-danger" onclick="closeModal('modal-candidato-ver');showToast('Candidato rechazado')">Rechazar</button>
+      <button class="btn-save" onclick="closeModal('modal-candidato-ver');showToast('Candidato avanzado a oferta')">Avanzar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Producto/Ajuste -->
+<div class="modal-backdrop" id="modal-producto">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Ajustar Inventario</span><button class="modal-close" onclick="closeModal('modal-producto')"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Producto</label><input class="form-input" type="text" placeholder="Nombre del producto"></div>
+      <div class="modal-row"><div class="form-group"><label class="form-label">Cantidad actual</label><input class="form-input" type="number" placeholder="0"></div><div class="form-group"><label class="form-label">Unidad</label><select class="form-input"><option>litros</option><option>unidades</option><option>cajas</option><option>paquetes</option><option>kg</option></select></div></div>
+      <div class="modal-row"><div class="form-group"><label class="form-label">Categoría</label><select class="form-input"><option>Limpieza</option><option>Química</option><option>Equipos</option><option>Protección</option><option>Insumos</option></select></div><div class="form-group"><label class="form-label">Stock mínimo</label><input class="form-input" type="number" placeholder="0"></div></div>
+    </div>
+    <div class="modal-footer"><button class="btn-outline" onclick="closeModal('modal-producto')">Cancelar</button><button class="btn-save" onclick="closeModal('modal-producto');showToast('Inventario actualizado')">Guardar</button></div>
+  </div>
+</div>
+
+<!-- Solicitud Almacén -->
+<div class="modal-backdrop" id="modal-solicitud-almacen">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Solicitar Productos</span><button class="modal-close" onclick="closeModal('modal-solicitud-almacen')"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Producto *</label><select class="form-input"><option>Guantes Nitrilo M</option><option>Bolsas de basura 100L</option><option>Desinfectante Multi-sup.</option><option>Franelas Microfibra</option></select></div>
+      <div class="modal-row"><div class="form-group"><label class="form-label">Cantidad *</label><input class="form-input" type="number" placeholder="0" min="1"></div><div class="form-group"><label class="form-label">Urgencia</label><select class="form-input"><option>Normal</option><option>Urgente</option></select></div></div>
+      <div class="form-group"><label class="form-label">Motivo</label><textarea class="form-input" placeholder="¿Por qué se necesita?"></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn-outline" onclick="closeModal('modal-solicitud-almacen')">Cancelar</button><button class="btn-save" onclick="closeModal('modal-solicitud-almacen');showToast('Solicitud enviada')">Enviar Solicitud</button></div>
+  </div>
+</div>
+
+<!-- Onboarding Step -->
+<div class="modal-backdrop" id="modal-onboarding-step">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Completar Paso</span><button class="modal-close" onclick="closeModal('modal-onboarding-step')"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <div style="background:var(--teal-lt);border-radius:var(--r-sm);padding:16px;margin-bottom:16px;"><div style="font-family:'Nunito',sans-serif;font-weight:700;font-size:15px;color:var(--teal-dk);">Entrega de Uniformes e Insumos</div><div style="font-size:12px;color:var(--muted);margin-top:4px;">Ikea Santo Domingo · Paso 4 de 6</div></div>
+      <div class="form-group"><label class="form-label">Fecha de completado</label><input class="form-input" type="date"></div>
+      <div class="form-group"><label class="form-label">Responsable</label><select class="form-input"><option>María Rodríguez</option><option>Cynthia Aponte</option><option>Juan Pérez</option></select></div>
+      <div class="form-group"><label class="form-label">Notas</label><textarea class="form-input" placeholder="Observaciones..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn-outline" onclick="closeModal('modal-onboarding-step')">Cancelar</button><button class="btn-save" onclick="closeModal('modal-onboarding-step');showToast('Paso marcado como completado ✓')">Marcar Completado</button></div>
+  </div>
+</div>
+
+<!-- Iniciar Onboarding -->
+<div class="modal-backdrop" id="modal-onboarding">
+  <div class="modal">
+    <div class="modal-header"><span class="modal-title">Iniciar Onboarding</span><button class="modal-close" onclick="closeModal('modal-onboarding')"><svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg></button></div>
+    <div class="modal-body">
+      <div class="form-group"><label class="form-label">Cliente *</label><select class="form-input"><option value="">Seleccionar cliente...</option><option>Banco Popular</option><option>Colegio La Salle</option><option>Hotel V Centenario</option></select></div>
+      <div class="form-group"><label class="form-label">Fecha inicio</label><input class="form-input" type="date"></div>
+      <div class="form-group"><label class="form-label">Responsable</label><select class="form-input"><option>María Rodríguez</option><option>Cynthia Aponte</option></select></div>
+      <div class="form-group"><label class="form-label">Notas iniciales</label><textarea class="form-input" placeholder="Instrucciones o requisitos especiales..."></textarea></div>
+    </div>
+    <div class="modal-footer"><button class="btn-outline" onclick="closeModal('modal-onboarding')">Cancelar</button><button class="btn-save" onclick="closeModal('modal-onboarding');showToast('Onboarding iniciado')">Iniciar</button></div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast-msg">Cambios guardados</div>
+
+<script>
+// ── Navigation ───────────────────────────────────────────────────
+function goToHub() {
+  switchView('view-hub');
+  const dd = document.getElementById('hub-dropdown');
+  if (dd) dd.classList.remove('open');
+}
+function goToLogin() {
+  switchView('view-login');
+  const dd = document.getElementById('hub-dropdown');
+  if (dd) dd.classList.remove('open');
+}
+function goToNodo() { switchView('view-nodo'); }
+
+function switchView(id) {
+  document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+// ── Login ────────────────────────────────────────────────────────
+function togglePass() {
+  const p = document.getElementById('login-pass');
+  p.type = p.type === 'password' ? 'text' : 'password';
+}
+
+// ── Hub dropdown ─────────────────────────────────────────────────
+function toggleDropdown() {
+  document.getElementById('hub-dropdown').classList.toggle('open');
+}
+document.addEventListener('click', e => {
+  const dd = document.getElementById('hub-dropdown');
+  if (!dd) return;
+  if (!e.target.closest('#hub-grid-btn') && !e.target.closest('.user-avatar') && !e.target.closest('#hub-dropdown')) {
+    dd.classList.remove('open');
+  }
+});
+
+// ── Sidebar ──────────────────────────────────────────────────────
+function toggleSidebar() {
+  const sb = document.getElementById('nodo-sidebar');
+  const bd = document.getElementById('sidebar-backdrop');
+  sb.classList.toggle('open');
+  bd.classList.toggle('show');
+}
+function closeSidebar() {
+  document.getElementById('nodo-sidebar').classList.remove('open');
+  document.getElementById('sidebar-backdrop').classList.remove('show');
+}
+
+// ── Panel switching ──────────────────────────────────────────────
+function showPanel(panelId, btn) {
+  document.querySelectorAll('.page-panel').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById('panel-' + panelId);
+  if (panel) panel.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(i => i.classList.remove('active'));
+  if (btn && btn.classList && btn.classList.contains('nav-item')) btn.classList.add('active');
+  closeSidebar();
+  window.scrollTo(0,0);
+}
+
+function showPanelFromLink(panelId) {
+  document.querySelectorAll('.page-panel').forEach(p => p.classList.remove('active'));
+  const panel = document.getElementById('panel-' + panelId);
+  if (panel) panel.classList.add('active');
+  document.querySelectorAll('.nav-item').forEach(i => {
+    if (i.getAttribute('onclick') && i.getAttribute('onclick').includes("'" + panelId + "'")) {
+      i.classList.add('active');
+    } else {
+      i.classList.remove('active');
+    }
+  });
+  window.scrollTo(0,0);
+}
+
+function mobileNav(btn) {
+  document.querySelectorAll('.bottom-nav-item').forEach(i => i.classList.remove('active'));
+  btn.classList.add('active');
+}
+
+// ── Ficha Cliente ─────────────────────────────────────────────────
+function openFicha(name, initials, zone, contact, estado) {
+  document.getElementById('ficha-avatar').textContent = initials;
+  document.getElementById('ficha-title').textContent = name;
+  document.getElementById('ficha-contacto').textContent = contact;
+  const estadoMap = { activo: 'Activo', inactivo: 'Inactivo', pendiente: 'Pendiente Arranque' };
+  document.getElementById('ficha-sub').textContent = zone + ' · ' + estadoMap[estado];
+  // Reset to info tab
+  document.querySelectorAll('.ficha-section').forEach(s => s.style.display = 'none');
+  document.getElementById('ficha-info').style.display = 'block';
+  document.querySelectorAll('.ficha-tab').forEach(t => t.classList.remove('active'));
+  document.querySelector('.ficha-tab').classList.add('active');
+  showPanelFromLink('ficha');
+}
+
+function fichaTab(btn, sectionId) {
+  document.querySelectorAll('.ficha-section').forEach(s => s.style.display = 'none');
+  document.querySelectorAll('.ficha-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById(sectionId).style.display = 'block';
+  btn.classList.add('active');
+}
+
+// ── Client search / filter ────────────────────────────────────────
+let currentFilter = 'todos';
+function filterClients() {
+  const q = document.getElementById('client-search').value.toLowerCase();
+  document.querySelectorAll('#client-table tbody tr').forEach(row => {
+    const name = row.cells[0].textContent.toLowerCase();
+    const estado = row.getAttribute('data-estado') || '';
+    const matchQ = !q || name.includes(q);
+    let matchF = true;
+    if (currentFilter === 'activos') matchF = estado === 'activo';
+    if (currentFilter === 'inactivos') matchF = estado === 'inactivo';
+    if (currentFilter === 'pendiente') matchF = estado === 'pendiente';
+    row.style.display = (matchQ && matchF) ? '' : 'none';
+  });
+}
+function setChip(el, filter) {
+  el.closest('.chips-row').querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+  el.classList.add('active');
+  currentFilter = filter;
+  if (document.getElementById('client-search')) filterClients();
+}
+function setTicketTab(el) {
+  el.closest('.ticket-tabs').querySelectorAll('.ticket-tab').forEach(t => t.classList.remove('active'));
+  el.classList.add('active');
+}
+function filterEmpleados(input) {
+  const q = input.value.toLowerCase();
+  document.querySelectorAll('.empleado-card').forEach(card => {
+    const name = card.querySelector('.empleado-name').textContent.toLowerCase();
+    card.style.display = name.includes(q) ? '' : 'none';
+  });
+}
+
+// ── Modals ───────────────────────────────────────────────────────
+function openModal(id) {
+  const m = document.getElementById(id);
+  if (m) m.classList.add('open');
+}
+function closeModal(id) {
+  const m = document.getElementById(id);
+  if (m) m.classList.remove('open');
+}
+document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+  backdrop.addEventListener('click', e => {
+    if (e.target === backdrop) backdrop.classList.remove('open');
+  });
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape') {
+    document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+  }
+});
+
+// ── Toast ────────────────────────────────────────────────────────
+function showToast(msg) {
+  const t = document.getElementById('toast-msg');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2800);
+}
+
+// ── Calendar strip ────────────────────────────────────────────────
+(function buildCalendar() {
+  const strip = document.getElementById('cal-strip');
+  if (!strip) return;
+  const days = ['Dom','Lun','Mar','Mié','Jue','Vie','Sáb'];
+  const today = new Date();
+  for (let i = -2; i <= 10; i++) {
+    const d = new Date(today);
+    d.setDate(today.getDate() + i);
+    const el = document.createElement('div');
+    el.className = 'cal-day' + (i === 0 ? ' active' : '');
+    el.innerHTML = `<div class="cal-day-name">${days[d.getDay()]}</div><div class="cal-day-num">${d.getDate()}</div>${[0,2,4].includes(i + 2) ? '<div class="cal-day-dot"></div>' : ''}`;
+    el.onclick = function() {
+      document.querySelectorAll('.cal-day').forEach(c => c.classList.remove('active'));
+      el.classList.add('active');
+    };
+    strip.appendChild(el);
+  }
+})();
+</script>
+</body>
+</html>
